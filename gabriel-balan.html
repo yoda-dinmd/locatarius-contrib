@@ -298,7 +298,7 @@ summary {
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand"><span class="brand-dot"></span>Locatarius — Presentation Briefs</div>
-    <nav class="nav"><a href="index.html">Master Architecture &amp; UML</a><a href="victor-gafenco.html">Victor Gafenco</a><a href="gabriel-balan.html" class="active">Gabriel Balan</a><a href="gabriela-pricop.html">Gabriela Pricop</a><a href="daniel-moisei.html">Daniel Moisei</a><a href="loredana-toderita.html">Loredana Toderita</a></nav>
+    <nav class="nav"><a href="index.html">Master Architecture &amp; UML</a><a href="victor-gafenco.html">Victor Gafenco</a><a href="gabriel-balan.html" class="active">Gabriel Balan</a><a href="gabriela-pricop.html">Gabriela Pricop</a><a href="daniel-moisei.html">Daniel Moisei</a><a href="loredana-tacu.html">Loredana Tacu</a></nav>
   </div>
 </header>
 
@@ -324,28 +324,28 @@ summary {
     <h2>2. Detailed Contributions &amp; Repo Links</h2>
     <div class="grid-2">
 <div class="card">
-  <h3>1. PasswordHasher &amp;amp; Transparent SHA-512 Migration (#74, #116)</h3>
+  <h3>1. PasswordHasher &amp; Transparent SHA-512 Migration (#74, #116)</h3>
   <p>Designed cryptographic password storage matching OWASP guidance with zero-downtime hash upgrading.</p>
   <ul><li>Self-describing format <code>pbkdf2-sha512$220000$&lt;base64(salt)&gt;$&lt;base64(hash)&gt;</code> allows future iteration bumps without breaking existing accounts.</li><li>Verifies legacy 2-part <code>SHA256/10,000</code> hashes safely, guards malformed Base64 with <code>Convert.TryFromBase64String</code> (never throws), and transparently rehashes in-transaction on successful login.</li><li>Covered by <code>PasswordHasherTests.cs</code> and <code>AuthenticationServiceTests.cs</code>.</li></ul>
   <p style="margin-top:10px;font-size:0.84rem;color:#475569;"><strong>Repo files:</strong> <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/backend/src/Locatarius.Infrastructure/PasswordHasher.cs" target="_blank" rel="noopener"><code>backend/src/Locatarius.Infrastructure/PasswordHasher.cs</code></a> · <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/backend/tests/Locatarius.Infrastructure.Tests/PasswordHasherTests.cs" target="_blank" rel="noopener"><code>backend/tests/Locatarius.Infrastructure.Tests/PasswordHasherTests.cs</code></a> · <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/backend/src/Locatarius.Infrastructure/Auth/AuthenticationService.cs" target="_blank" rel="noopener"><code>backend/src/Locatarius.Infrastructure/Auth/AuthenticationService.cs</code></a></p>
 </div>
 
 <div class="card">
-  <h3>2. Cookie Session Engine, Concurrency Lockout &amp;amp; Anti-Enumeration (#75)</h3>
+  <h3>2. Cookie Session Engine, Concurrency Lockout &amp; Anti-Enumeration (#75)</h3>
   <p>Built the server-side authentication backend that resists brute force, race conditions, and cookie theft.</p>
   <ul><li>Stores only <code>SHA-256</code> digests of 256-bit random session tokens in <code>sessions</code> (never raw tokens), issued via <code>__Host-locatarius</code> (<code>HttpOnly</code>, <code>Secure</code>, <code>SameSite=Lax</code>, <code>Path=/</code>).</li><li>Uses PostgreSQL <code>FOR UPDATE</code> row locks in strict order (<code>users → user_credentials → sessions</code>) so concurrent wrong-password bursts cannot bypass the 5-strike / 15-minute lockout.</li><li>Runs <code>DummyPasswordHash</code> verification for unknown/inactive/locked accounts and returns identical generic <code>401 INVALID_CREDENTIALS</code> responses to prevent account enumeration.</li><li>Enforces 16 KiB request body caps, <code>application/json</code> content type, trusted-proxy <code>ForwardedHeaders</code>, and per-IP <code>10/min</code> rate limiting.</li></ul>
   <p style="margin-top:10px;font-size:0.84rem;color:#475569;"><strong>Repo files:</strong> <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/backend/src/Locatarius.Api/Controllers/AuthController.cs" target="_blank" rel="noopener"><code>backend/src/Locatarius.Api/Controllers/AuthController.cs</code></a> · <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/backend/src/Locatarius.Api/Auth/SessionCookieOptions.cs" target="_blank" rel="noopener"><code>backend/src/Locatarius.Api/Auth/SessionCookieOptions.cs</code></a> · <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/backend/src/Locatarius.Api/json/ApiErrors.cs" target="_blank" rel="noopener"><code>backend/src/Locatarius.Api/json/ApiErrors.cs</code></a> · <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/backend/tests/Locatarius.Infrastructure.Tests/PostgresAuthenticationTests.cs" target="_blank" rel="noopener"><code>backend/tests/Locatarius.Infrastructure.Tests/PostgresAuthenticationTests.cs</code></a></p>
 </div>
 
 <div class="card">
-  <h3>3. Resident Update &amp;amp; Logical Deactivation API (#116)</h3>
+  <h3>3. Resident Update &amp; Logical Deactivation API (#116)</h3>
   <p>Delivered safe resident lifecycle mutations without losing historical audit/issue records.</p>
   <ul><li><code>PUT /api/residents/{id}</code> accepts only <code>firstName</code>, <code>lastName</code>, <code>email</code>, <code>apartmentId</code>, <code>isActive</code>; rejects <code>role</code>, <code>password</code>, or unknown keys with <code>400 INVALID_REQUEST</code>.</li><li><code>DELETE /api/residents/{id}</code> performs logical deactivation (<code>is_active = false</code>) and atomically deletes all active <code>sessions</code> in the same transaction (idempotent <code>204 NoContent</code>).</li><li>Scoped to <code>user.Role == Resident &amp;&amp; user.Apartment.Building.AdminId == adminId</code>, returning <code>404 RESIDENT_NOT_FOUND</code> for cross-tenant IDs and <code>409 EMAIL_EXISTS</code> on duplicate email races.</li></ul>
   <p style="margin-top:10px;font-size:0.84rem;color:#475569;"><strong>Repo files:</strong> <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/backend/src/Locatarius.Api/Controllers/ResidentsController.cs" target="_blank" rel="noopener"><code>backend/src/Locatarius.Api/Controllers/ResidentsController.cs</code></a> · <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/backend/src/Locatarius.Api/Validation/ResidentRequestValidator.cs" target="_blank" rel="noopener"><code>backend/src/Locatarius.Api/Validation/ResidentRequestValidator.cs</code></a> · <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/backend/src/Locatarius.Infrastructure/Residents/ResidentAdministrationService.cs" target="_blank" rel="noopener"><code>backend/src/Locatarius.Infrastructure/Residents/ResidentAdministrationService.cs</code></a> · <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/backend/tests/Locatarius.Infrastructure.Tests/ResidentAdministrationHttpTests.cs" target="_blank" rel="noopener"><code>backend/tests/Locatarius.Infrastructure.Tests/ResidentAdministrationHttpTests.cs</code></a></p>
 </div>
 
 <div class="card">
-  <h3>4. Transparency UI &amp;amp; Database Schema Documentation (#89)</h3>
+  <h3>4. Transparency UI &amp; Database Schema Documentation (#89)</h3>
   <p>Built the association expense transparency view and maintained the SQL schema reference.</p>
   <ul><li>Built <code>TransparencyPage.tsx</code> and modular chart/breakdown components in <code>frontend/src/features/transparency/</code>, plus unified navbar consistency across pages.</li><li>Generated <code>docs/schema.sql</code> from EF Core migrations and updated <code>docs/data-model.md</code> (remaining task #89: sync Migration 3 <code>is_active</code> into both files).</li></ul>
   <p style="margin-top:10px;font-size:0.84rem;color:#475569;"><strong>Repo files:</strong> <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/frontend/src/pages/TransparencyPage.tsx" target="_blank" rel="noopener"><code>frontend/src/pages/TransparencyPage.tsx</code></a> · <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/frontend/src/features/transparency/components.tsx" target="_blank" rel="noopener"><code>frontend/src/features/transparency/components.tsx</code></a> · <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/docs/data-model.md" target="_blank" rel="noopener"><code>docs/data-model.md</code></a> · <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/docs/schema.sql" target="_blank" rel="noopener"><code>docs/schema.sql</code></a></p>
@@ -358,7 +358,7 @@ summary {
     
 <div class="code-block">
   <div class="code-header">
-    <span><strong>PBKDF2-HMAC-SHA512 (220,000 Iterations) &amp;amp; Constant-Time Verification</strong></span>
+    <span><strong>PBKDF2-HMAC-SHA512 (220,000 Iterations) &amp; Constant-Time Verification</strong></span>
     <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/backend/src/Locatarius.Infrastructure/PasswordHasher.cs#L8-L58" target="_blank" rel="noopener">backend/src/Locatarius.Infrastructure/PasswordHasher.cs#L8-L58 ↗</a>
   </div>
   <div class="code-note">Point out: self-describing hash format supports algorithm/iteration upgrades without breaking legacy hashes, and FixedTimeEquals prevents timing side-channels.</div>
@@ -417,7 +417,7 @@ summary {
 
 <div class="code-block">
   <div class="code-header">
-    <span><strong>PostgreSQL FOR UPDATE Lock Ordering &amp;amp; Dummy-Hash Anti-Enumeration</strong></span>
+    <span><strong>PostgreSQL FOR UPDATE Lock Ordering &amp; Dummy-Hash Anti-Enumeration</strong></span>
     <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/backend/src/Locatarius.Infrastructure/Auth/AuthenticationService.cs#L59-L107" target="_blank" rel="noopener">backend/src/Locatarius.Infrastructure/Auth/AuthenticationService.cs#L59-L107 ↗</a>
   </div>
   <div class="code-note">Point out: locking users -&gt; user_credentials and reloading tracked entities eliminates concurrent brute-force race conditions; DummyPasswordHash equalizes response time on unknown/locked accounts.</div>
@@ -560,7 +560,7 @@ summary {
 </tr>
 
 <tr>
-  <td><strong>Brute Force &amp;amp; Lockout Race (SEC-01)</strong></td>
+  <td><strong>Brute Force &amp; Lockout Race (SEC-01)</strong></td>
   <td>Parallel credential stuffing bypassing attempt counters</td>
   <td>PostgreSQL <code>FOR UPDATE</code> lock + reload + 5-strike 15-min lockout + per-IP 10/min rate limiter</td>
   <td><code>PostgresAuthenticationTests</code> fires concurrent login requests against real PostgreSQL 18</td>
@@ -568,7 +568,7 @@ summary {
 </tr>
 
 <tr>
-  <td><strong>Session Revocation &amp;amp; Tenant Isolation (SEC-02)</strong></td>
+  <td><strong>Session Revocation &amp; Tenant Isolation (SEC-02)</strong></td>
   <td>Deactivated resident reusing stolen cookie, or cross-admin IDOR via PUT/DELETE</td>
   <td>Scoped <code>LockScopedResidentAsync</code> (<code>Building.AdminId == adminId</code>) + atomic <code>Sessions.ExecuteDeleteAsync</code></td>
   <td><code>ResidentAdministrationHttpTests</code> verifies 404 on foreign residents/apartments and immediate session deletion</td>

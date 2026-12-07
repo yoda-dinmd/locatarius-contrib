@@ -298,7 +298,7 @@ summary {
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand"><span class="brand-dot"></span>Locatarius — Presentation Briefs</div>
-    <nav class="nav"><a href="index.html">Master Architecture &amp; UML</a><a href="victor-gafenco.html">Victor Gafenco</a><a href="gabriel-balan.html">Gabriel Balan</a><a href="gabriela-pricop.html">Gabriela Pricop</a><a href="daniel-moisei.html" class="active">Daniel Moisei</a><a href="loredana-toderita.html">Loredana Toderita</a></nav>
+    <nav class="nav"><a href="index.html">Master Architecture &amp; UML</a><a href="victor-gafenco.html">Victor Gafenco</a><a href="gabriel-balan.html">Gabriel Balan</a><a href="gabriela-pricop.html">Gabriela Pricop</a><a href="daniel-moisei.html" class="active">Daniel Moisei</a><a href="loredana-tacu.html">Loredana Tacu</a></nav>
   </div>
 </header>
 
@@ -324,14 +324,14 @@ summary {
     <h2>2. Detailed Contributions &amp; Repo Links</h2>
     <div class="grid-2">
 <div class="card">
-  <h3>1. Clean Architecture Scaffold, Domain Model &amp;amp; Migrations (#73)</h3>
+  <h3>1. Clean Architecture Scaffold, Domain Model &amp; Migrations (#73)</h3>
   <p>Laid the entire backend solution structure and relational database schema.</p>
   <ul><li>Separated <code>Locatarius.Domain</code> (entities/enums), <code>Locatarius.Application</code>, <code>Locatarius.Infrastructure</code> (EF Core, configs, migrations, services), and <code>Locatarius.Api</code> (controllers, validators).</li><li>Authored 10 fluent <code>IEntityTypeConfiguration&lt;T&gt;</code> mappings and <code>20260915111352_InitialUserDatabase</code> migration enforcing unique email index and relational FKs.</li></ul>
   <p style="margin-top:10px;font-size:0.84rem;color:#475569;"><strong>Repo files:</strong> <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/backend/Locatarius.slnx" target="_blank" rel="noopener"><code>backend/Locatarius.slnx</code></a> · <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/backend/src/Locatarius.Infrastructure/Persistence/LocatariusDbContext.cs" target="_blank" rel="noopener"><code>backend/src/Locatarius.Infrastructure/Persistence/LocatariusDbContext.cs</code></a> · <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/backend/src/Locatarius.Domain/Entities/Issue.cs" target="_blank" rel="noopener"><code>backend/src/Locatarius.Domain/Entities/Issue.cs</code></a> · <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/backend/src/Locatarius.Domain/Entities/Building.cs" target="_blank" rel="noopener"><code>backend/src/Locatarius.Domain/Entities/Building.cs</code></a></p>
 </div>
 
 <div class="card">
-  <h3>2. Secure Seeding &amp;amp; PostgreSQL Initialization Tests (#90)</h3>
+  <h3>2. Secure Seeding &amp; PostgreSQL Initialization Tests (#90)</h3>
   <p>Ensured repeatable, secret-validated admin and optional demo seeding.</p>
   <ul><li><code>SeedSettings</code> rejects non-ASCII emails (preventing Unicode case-folding tricks), control chars, unpaired UTF-16 surrogates, and weak passwords (&lt;15 chars).</li><li><code>DatabaseSeeder</code> &amp; <code>DemoDataSeeder</code> are idempotent and force <code>MustChangePassword = true</code> on seeded accounts.</li><li>Verified on real PostgreSQL 18 via <code>PostgresDatabaseSeederTests.cs</code>.</li></ul>
   <p style="margin-top:10px;font-size:0.84rem;color:#475569;"><strong>Repo files:</strong> <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/backend/src/Locatarius.Infrastructure/Persistence/SeedSettings.cs" target="_blank" rel="noopener"><code>backend/src/Locatarius.Infrastructure/Persistence/SeedSettings.cs</code></a> · <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/backend/src/Locatarius.Infrastructure/Persistence/DatabaseSeeder.cs" target="_blank" rel="noopener"><code>backend/src/Locatarius.Infrastructure/Persistence/DatabaseSeeder.cs</code></a> · <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/backend/src/Locatarius.Infrastructure/Persistence/DemoDataSeeder.cs" target="_blank" rel="noopener"><code>backend/src/Locatarius.Infrastructure/Persistence/DemoDataSeeder.cs</code></a> · <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/backend/tests/Locatarius.Infrastructure.Tests/PostgresDatabaseSeederTests.cs" target="_blank" rel="noopener"><code>backend/tests/Locatarius.Infrastructure.Tests/PostgresDatabaseSeederTests.cs</code></a></p>
@@ -345,7 +345,7 @@ summary {
 </div>
 
 <div class="card">
-  <h3>4. Live Frontend Issues &amp;amp; Kanban Command Pattern (#95, #118)</h3>
+  <h3>4. Live Frontend Issues &amp; Kanban Command Pattern (#95, #118)</h3>
   <p>Connected all issue pages and the admin Kanban board to the live API with optimistic rollback.</p>
   <ul><li>Replaced <code>localStorage</code> in <code>frontend/src/auth/issues.ts</code> with async <code>apiRequest</code> calls and an <code>isIssue()</code> runtime guard.</li><li>Created <code>useAsyncResource.ts</code> (<code>loading | error | ready</code> + <code>AbortController</code> cleanup) reused across all issue pages.</li><li>Refactored <code>IssueTriage.tsx</code> to use an explicit <code>IssueCommand</code> invoker: optimistic move → <code>PATCH</code> → authoritative server replace or snapshot rollback on error.</li><li>Removed multi-MB base64 file uploads on <code>ReportIssuePage.tsx</code> to respect the 16 KiB JSON cap, with Vitest suites (<code>issues.test.ts</code>, <code>IssueTriage.test.tsx</code>, <code>ReportIssuePage.test.tsx</code>).</li></ul>
   <p style="margin-top:10px;font-size:0.84rem;color:#475569;"><strong>Repo files:</strong> <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/frontend/src/features/issue-triage/IssueTriage.tsx" target="_blank" rel="noopener"><code>frontend/src/features/issue-triage/IssueTriage.tsx</code></a> · <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/frontend/src/auth/issues.ts" target="_blank" rel="noopener"><code>frontend/src/auth/issues.ts</code></a> · <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/frontend/src/hooks/useAsyncResource.ts" target="_blank" rel="noopener"><code>frontend/src/hooks/useAsyncResource.ts</code></a> · <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/frontend/src/pages/ReportIssuePage.tsx" target="_blank" rel="noopener"><code>frontend/src/pages/ReportIssuePage.tsx</code></a></p>
@@ -358,7 +358,7 @@ summary {
     
 <div class="code-block">
   <div class="code-header">
-    <span><strong>Building-Scoped Issue Isolation &amp;amp; Resolved-Priority Lock</strong></span>
+    <span><strong>Building-Scoped Issue Isolation &amp; Resolved-Priority Lock</strong></span>
     <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/backend/src/Locatarius.Infrastructure/Issues/IssueService.cs#L81-L131" target="_blank" rel="noopener">backend/src/Locatarius.Infrastructure/Issues/IssueService.cs#L81-L131 ↗</a>
   </div>
   <div class="code-note">Point out: ownership (i.Building.AdminId == adminId) is baked directly into the database query predicate, so foreign issues are never loaded or modified.</div>
@@ -417,7 +417,7 @@ summary {
 
 <div class="code-block">
   <div class="code-header">
-    <span><strong>Command Pattern with Optimistic Apply &amp;amp; Snapshot Rollback</strong></span>
+    <span><strong>Command Pattern with Optimistic Apply &amp; Snapshot Rollback</strong></span>
     <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/frontend/src/features/issue-triage/IssueTriage.tsx#L19-L30" target="_blank" rel="noopener">frontend/src/features/issue-triage/IssueTriage.tsx#L19-L30 ↗</a>
   </div>
   <div class="code-note">Point out: IssueCommand models each board mutation as a first-class object paired with a pre-change snapshot for deterministic rollback on server rejection.</div>
@@ -437,7 +437,7 @@ summary {
 
 <div class="code-block">
   <div class="code-header">
-    <span><strong>Command Invoker &amp;amp; Rollback Execution</strong></span>
+    <span><strong>Command Invoker &amp; Rollback Execution</strong></span>
     <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/frontend/src/features/issue-triage/IssueTriage.tsx#L237-L267" target="_blank" rel="noopener">frontend/src/features/issue-triage/IssueTriage.tsx#L237-L267 ↗</a>
   </div>
   <div class="code-note">Point out: pendingIds serializes one in-flight PATCH per issue so a rollback can never overwrite a newer user action.</div>
@@ -568,7 +568,7 @@ summary {
       </thead>
       <tbody>
 <tr>
-  <td><strong>Building Tenant Isolation &amp;amp; Anti-IDOR (SEC-02)</strong></td>
+  <td><strong>Building Tenant Isolation &amp; Anti-IDOR (SEC-02)</strong></td>
   <td>Resident or Admin A reading/modifying issues belonging to Building B</td>
   <td><code>IssueService.ScopeAsync</code> and <code>UpdateAsync</code> embed building ownership in the SQL predicate; out-of-scope returns <code>404 ISSUE_NOT_FOUND</code></td>
   <td><code>IssuesHttpTests.cs</code> tests resident cross-building, admin cross-building, and role boundaries</td>
@@ -576,7 +576,7 @@ summary {
 </tr>
 
 <tr>
-  <td><strong>Input Validation, Body Cap &amp;amp; Mass Assignment (SEC-01)</strong></td>
+  <td><strong>Input Validation, Body Cap &amp; Mass Assignment (SEC-01)</strong></td>
   <td>Oversized base64 JSON DoS, forged reporter/building IDs, or unpaired Unicode surrogates</td>
   <td>16 KiB streaming cap + allowlisted keys in <code>IssuesController.cs</code>; reporter &amp; building always taken from session; file uploads removed from JSON form</td>
   <td><code>IssuesHttpTests.cs</code> &amp; <code>ReportIssuePage.test.tsx</code> verify 413/400 rejections and minimal <code>{ title, description }</code> payload</td>
@@ -584,7 +584,7 @@ summary {
 </tr>
 
 <tr>
-  <td><strong>Seed Hardening &amp;amp; Unicode Safety</strong></td>
+  <td><strong>Seed Hardening &amp; Unicode Safety</strong></td>
   <td>Weak seeded credentials or non-ASCII email normalization collisions</td>
   <td><code>SeedSettings.cs</code> enforces ASCII-only emails, rejects control chars/unpaired surrogates, and requires 15–128 char passwords</td>
   <td><code>DatabaseSeederTests</code>, <code>DemoDataSeederTests</code>, <code>PostgresDatabaseSeederTests</code></td>

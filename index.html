@@ -1,871 +1,3082 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Locatarius — Master Architecture, Security &amp; Presentation Guide</title>
-<style>
-:root {
-  --bg: #f6f8fa;
-  --surface: #ffffff;
-  --surface-alt: #f0f7f5;
-  --ink: #0f172a;
-  --muted: #475569;
-  --border: #dbe3ea;
-  --brand: #0a6e5f;
-  --brand-dark: #064e43;
-  --brand-soft: #e4f3ef;
-  --warn-bg: #fff8e6;
-  --warn-border: #f0c36d;
-  --warn-ink: #7c4a03;
-  --code-bg: #0f172a;
-  --code-ink: #e2e8f0;
-  --accent-blue: #1d4ed8;
-  --radius: 12px;
-  --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-  color: var(--ink);
-  background: var(--bg);
-  line-height: 1.58;
-}
-a { color: var(--brand); text-decoration: none; }
-a:hover { text-decoration: underline; }
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  background: #0b2220;
-  color: #f8fafc;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
-}
-.topbar-inner {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 12px 20px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px 18px;
-}
-.brand {
-  font-weight: 700;
-  font-size: 1rem;
-  letter-spacing: 0.01em;
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.brand-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 999px;
-  background: #34d399;
-  display: inline-block;
-}
-.nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.nav a {
-  color: #cbd5e1;
-  font-size: 0.88rem;
-  padding: 6px 11px;
-  border-radius: 8px;
-  transition: background 0.15s, color 0.15s;
-}
-.nav a:hover { background: rgba(255,255,255,0.12); color: #ffffff; text-decoration: none; }
-.nav a.active { background: var(--brand); color: #ffffff; font-weight: 600; }
-.container {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 28px 20px 64px;
-}
-.hero {
-  background: linear-gradient(135deg, #0b2220 0%, #0a584c 100%);
-  color: #ffffff;
-  border-radius: 16px;
-  padding: 28px 30px;
-  box-shadow: var(--shadow);
-  margin-bottom: 24px;
-}
-.hero-eyebrow {
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: 0.76rem;
-  color: #99f6e4;
-  font-weight: 700;
-  margin: 0 0 6px;
-}
-.hero h1 { margin: 0 0 10px; font-size: 1.9rem; line-height: 1.2; }
-.hero p { margin: 0; color: #d1fae5; max-width: 78ch; font-size: 1rem; }
-.meta-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 18px;
-}
-.pill {
-  background: rgba(255,255,255,0.14);
-  border: 1px solid rgba(255,255,255,0.22);
-  color: #ffffff;
-  padding: 5px 12px;
-  border-radius: 999px;
-  font-size: 0.83rem;
-  font-weight: 500;
-}
-.section {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 22px 24px;
-  margin-bottom: 20px;
-  box-shadow: var(--shadow);
-}
-.section h2 {
-  margin: 0 0 14px;
-  font-size: 1.26rem;
-  color: var(--ink);
-  border-bottom: 2px solid var(--brand-soft);
-  padding-bottom: 8px;
-}
-.section h3 {
-  margin: 18px 0 8px;
-  font-size: 1.03rem;
-  color: var(--brand-dark);
-}
-.summary-list {
-  margin: 0;
-  padding-left: 20px;
-}
-.summary-list li { margin-bottom: 8px; }
-.grid-2 {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-  gap: 16px;
-}
-.card {
-  background: var(--surface-alt);
-  border: 1px solid #cfe3dd;
-  border-radius: 10px;
-  padding: 15px 17px;
-}
-.card h3 { margin: 0 0 8px; font-size: 1rem; color: var(--brand-dark); }
-.card p { margin: 0 0 8px; font-size: 0.93rem; }
-.card ul { margin: 0; padding-left: 18px; font-size: 0.92rem; }
-.card li { margin-bottom: 5px; }
-.badge {
-  display: inline-block;
-  font-size: 0.74rem;
-  font-weight: 700;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--brand-soft);
-  color: var(--brand-dark);
-  border: 1px solid #b9ded4;
-  vertical-align: middle;
-  margin-left: 6px;
-}
-.badge-warn {
-  background: var(--warn-bg);
-  color: var(--warn-ink);
-  border-color: var(--warn-border);
-}
-.code-block {
-  margin: 14px 0 18px;
-  border: 1px solid #1e293b;
-  border-radius: 10px;
-  overflow: hidden;
-  background: var(--code-bg);
-}
-.code-header {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 14px;
-  background: #1e293b;
-  color: #e2e8f0;
-  font-size: 0.84rem;
-}
-.code-header a { color: #5eead4; font-weight: 600; }
-.code-note {
-  padding: 9px 14px;
-  background: #162235;
-  color: #cbd5e1;
-  font-size: 0.85rem;
-  border-bottom: 1px solid #243247;
-}
-pre {
-  margin: 0;
-  padding: 13px 14px;
-  overflow-x: auto;
-  color: var(--code-ink);
-  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
-  font-size: 0.82rem;
-  line-height: 1.5;
-}
-code {
-  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
-  font-size: 0.87em;
-  background: #eef2f6;
-  padding: 1px 5px;
-  border-radius: 4px;
-}
-pre code { background: transparent; padding: 0; font-size: inherit; }
-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.9rem;
-}
-th, td {
-  text-align: left;
-  padding: 9px 11px;
-  border-bottom: 1px solid var(--border);
-  vertical-align: top;
-}
-th {
-  background: #f1f5f9;
-  color: #334155;
-  font-weight: 700;
-  font-size: 0.82rem;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-}
-.callout {
-  background: var(--warn-bg);
-  border-left: 4px solid var(--warn-border);
-  color: var(--warn-ink);
-  padding: 12px 15px;
-  border-radius: 8px;
-  font-size: 0.92rem;
-  margin: 12px 0;
-}
-.qa-item {
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 13px 16px;
-  margin-bottom: 10px;
-  background: #fcfdfe;
-}
-.qa-q { font-weight: 700; color: var(--ink); margin: 0 0 6px; }
-.qa-a { margin: 0; color: #334155; font-size: 0.94rem; }
-details {
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 10px 14px;
-  background: #fafcfd;
-}
-summary {
-  cursor: pointer;
-  font-weight: 600;
-  color: var(--brand-dark);
-}
-.svg-wrap {
-  width: 100%;
-  overflow-x: auto;
-  background: #ffffff;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 12px;
-  margin: 12px 0;
-}
-.svg-wrap svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
-.footer {
-  text-align: center;
-  color: var(--muted);
-  font-size: 0.83rem;
-  margin-top: 28px;
-}
-@media print {
-  .topbar { display: none; }
-  body { background: #ffffff; }
-  .section, .hero { box-shadow: none; break-inside: avoid; }
-  .code-block { break-inside: avoid; }
-}
-</style>
-</head>
-<body>
-
-<header class="topbar">
-  <div class="topbar-inner">
-    <div class="brand"><span class="brand-dot"></span>Locatarius — Presentation Briefs</div>
-    <nav class="nav"><a href="index.html" class="active">Master Architecture &amp; UML</a><a href="victor-gafenco.html">Victor Gafenco</a><a href="gabriel-balan.html">Gabriel Balan</a><a href="gabriela-pricop.html">Gabriela Pricop</a><a href="daniel-moisei.html">Daniel Moisei</a><a href="loredana-toderita.html">Loredana Toderita</a></nav>
-  </div>
-</header>
-
-<main class="container">
-  <section class="hero">
-    <p class="hero-eyebrow">Master Presentation Hub · Locatarius Security &amp; Architecture</p>
-    <h1>How Everything Connects: Architecture, Security &amp; Design Patterns</h1>
-    <p>Standalone team briefing for Wednesday's final defense. Use the top bar to open each member's individual contribution sheet with exact code excerpts, commit history, and GitHub links. All UML diagrams below are inline vector SVGs — ready to screenshot straight into slides.</p>
-    <div class="meta-row">
-      <span class="pill">5 Team Members</span>
-      <span class="pill">110 Non-Merge Commits</span>
-      <span class="pill">React 19 + ASP.NET Core 10 + PostgreSQL 18 + nginx TLS</span>
-      <span class="pill"><a href="https://github.com/yoda-dinmd/Locatarius" target="_blank" rel="noopener" style="color:#99f6e4;">GitHub Repository ↗</a></span>
-    </div>
-  </section>
-
-  <section class="section">
-    <h2>1. Team Ownership Map (Click Any Member for Their Personal Sheet)</h2>
-    <div class="grid-2">
-      <div class="card">
-        <h3><a href="victor-gafenco.html">Victor Gafenco →</a> <span class="badge">35 commits</span></h3>
-        <p><strong>Owns:</strong> Local HTTPS nginx reverse proxy &amp; Docker isolation (#78), PostgreSQL 3-role privilege separation, CSP headers, redacted <code>SecurityAuditLogger</code>, full E2E Docker HTTPS smoke suite (#86), NuGet CVE patching (#120), CI/CD &amp; threat model.</p>
-        <p style="margin-bottom:0;color:#475569;font-size:0.86rem;"><strong>Wednesday slot:</strong> Architecture/Trust boundaries, DB least privilege, CSP, audit redaction &amp; live CI/smoke proof.</p>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      Locatarius — Master Architecture, Security &amp; Presentation Guide
+    </title>
+    <style>
+      :root {
+        --bg: #f6f8fa;
+        --surface: #ffffff;
+        --surface-alt: #f0f7f5;
+        --ink: #0f172a;
+        --muted: #475569;
+        --border: #dbe3ea;
+        --brand: #0a6e5f;
+        --brand-dark: #064e43;
+        --brand-soft: #e4f3ef;
+        --warn-bg: #fff8e6;
+        --warn-border: #f0c36d;
+        --warn-ink: #7c4a03;
+        --code-bg: #0f172a;
+        --code-ink: #e2e8f0;
+        --accent-blue: #1d4ed8;
+        --radius: 12px;
+        --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial,
+          sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        line-height: 1.58;
+      }
+      a {
+        color: var(--brand);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: #0b2220;
+        color: #f8fafc;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .topbar-inner {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 12px 20px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px 18px;
+      }
+      .brand {
+        font-weight: 700;
+        font-size: 1rem;
+        letter-spacing: 0.01em;
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .brand-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: #34d399;
+        display: inline-block;
+      }
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .nav a {
+        color: #cbd5e1;
+        font-size: 0.88rem;
+        padding: 6px 11px;
+        border-radius: 8px;
+        transition:
+          background 0.15s,
+          color 0.15s;
+      }
+      .nav a:hover {
+        background: rgba(255, 255, 255, 0.12);
+        color: #ffffff;
+        text-decoration: none;
+      }
+      .nav a.active {
+        background: var(--brand);
+        color: #ffffff;
+        font-weight: 600;
+      }
+      .container {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 28px 20px 64px;
+      }
+      .hero {
+        background: linear-gradient(135deg, #0b2220 0%, #0a584c 100%);
+        color: #ffffff;
+        border-radius: 16px;
+        padding: 28px 30px;
+        box-shadow: var(--shadow);
+        margin-bottom: 24px;
+      }
+      .hero-eyebrow {
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-size: 0.76rem;
+        color: #99f6e4;
+        font-weight: 700;
+        margin: 0 0 6px;
+      }
+      .hero h1 {
+        margin: 0 0 10px;
+        font-size: 1.9rem;
+        line-height: 1.2;
+      }
+      .hero p {
+        margin: 0;
+        color: #d1fae5;
+        max-width: 78ch;
+        font-size: 1rem;
+      }
+      .meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 18px;
+      }
+      .pill {
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        color: #ffffff;
+        padding: 5px 12px;
+        border-radius: 999px;
+        font-size: 0.83rem;
+        font-weight: 500;
+      }
+      .section {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 22px 24px;
+        margin-bottom: 20px;
+        box-shadow: var(--shadow);
+      }
+      .section h2 {
+        margin: 0 0 14px;
+        font-size: 1.26rem;
+        color: var(--ink);
+        border-bottom: 2px solid var(--brand-soft);
+        padding-bottom: 8px;
+      }
+      .section h3 {
+        margin: 18px 0 8px;
+        font-size: 1.03rem;
+        color: var(--brand-dark);
+      }
+      .summary-list {
+        margin: 0;
+        padding-left: 20px;
+      }
+      .summary-list li {
+        margin-bottom: 8px;
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+        gap: 16px;
+      }
+      .card {
+        background: var(--surface-alt);
+        border: 1px solid #cfe3dd;
+        border-radius: 10px;
+        padding: 15px 17px;
+      }
+      .card h3 {
+        margin: 0 0 8px;
+        font-size: 1rem;
+        color: var(--brand-dark);
+      }
+      .card p {
+        margin: 0 0 8px;
+        font-size: 0.93rem;
+      }
+      .card ul {
+        margin: 0;
+        padding-left: 18px;
+        font-size: 0.92rem;
+      }
+      .card li {
+        margin-bottom: 5px;
+      }
+      .badge {
+        display: inline-block;
+        font-size: 0.74rem;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: var(--brand-soft);
+        color: var(--brand-dark);
+        border: 1px solid #b9ded4;
+        vertical-align: middle;
+        margin-left: 6px;
+      }
+      .badge-warn {
+        background: var(--warn-bg);
+        color: var(--warn-ink);
+        border-color: var(--warn-border);
+      }
+      .code-block {
+        margin: 14px 0 18px;
+        border: 1px solid #1e293b;
+        border-radius: 10px;
+        overflow: hidden;
+        background: var(--code-bg);
+      }
+      .code-header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 14px;
+        background: #1e293b;
+        color: #e2e8f0;
+        font-size: 0.84rem;
+      }
+      .code-header a {
+        color: #5eead4;
+        font-weight: 600;
+      }
+      .code-note {
+        padding: 9px 14px;
+        background: #162235;
+        color: #cbd5e1;
+        font-size: 0.85rem;
+        border-bottom: 1px solid #243247;
+      }
+      pre {
+        margin: 0;
+        padding: 13px 14px;
+        overflow-x: auto;
+        color: var(--code-ink);
+        font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+        font-size: 0.82rem;
+        line-height: 1.5;
+      }
+      code {
+        font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+        font-size: 0.87em;
+        background: #eef2f6;
+        padding: 1px 5px;
+        border-radius: 4px;
+      }
+      pre code {
+        background: transparent;
+        padding: 0;
+        font-size: inherit;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 9px 11px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+      }
+      th {
+        background: #f1f5f9;
+        color: #334155;
+        font-weight: 700;
+        font-size: 0.82rem;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+      }
+      .callout {
+        background: var(--warn-bg);
+        border-left: 4px solid var(--warn-border);
+        color: var(--warn-ink);
+        padding: 12px 15px;
+        border-radius: 8px;
+        font-size: 0.92rem;
+        margin: 12px 0;
+      }
+      .qa-item {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 13px 16px;
+        margin-bottom: 10px;
+        background: #fcfdfe;
+      }
+      .qa-q {
+        font-weight: 700;
+        color: var(--ink);
+        margin: 0 0 6px;
+      }
+      .qa-a {
+        margin: 0;
+        color: #334155;
+        font-size: 0.94rem;
+      }
+      details {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px 14px;
+        background: #fafcfd;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+        color: var(--brand-dark);
+      }
+      .svg-wrap {
+        width: 100%;
+        overflow-x: auto;
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px;
+        margin: 12px 0;
+      }
+      .svg-wrap svg {
+        display: block;
+        margin: 0 auto;
+        max-width: 100%;
+        height: auto;
+      }
+      .footer {
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.83rem;
+        margin-top: 28px;
+      }
+      @media print {
+        .topbar {
+          display: none;
+        }
+        body {
+          background: #ffffff;
+        }
+        .section,
+        .hero {
+          box-shadow: none;
+          break-inside: avoid;
+        }
+        .code-block {
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span class="brand-dot"></span>Locatarius — Presentation Briefs
+        </div>
+        <nav class="nav">
+          <a href="index.html" class="active">Master Architecture &amp; UML</a
+          ><a href="victor-gafenco.html">Victor Gafenco</a
+          ><a href="gabriel-balan.html">Gabriel Balan</a
+          ><a href="gabriela-pricop.html">Gabriela Pricop</a
+          ><a href="daniel-moisei.html">Daniel Moisei</a
+          ><a href="loredana-tacu.html">Loredana Tacu</a>
+        </nav>
       </div>
-      <div class="card">
-        <h3><a href="gabriel-balan.html">Gabriel Balan →</a> <span class="badge">28 commits</span></h3>
-        <p><strong>Owns:</strong> <code>PBKDF2-HMAC-SHA512</code> (220k iterations + login rehash, #74/#116), core cookie auth &amp; PostgreSQL <code>FOR UPDATE</code> lockout engine (#75), <code>ApiErrors</code>/<code>SessionCookieOptions</code> factories, <code>PUT/DELETE /api/residents/{id}</code> with atomic session revocation (#116), Transparency UI &amp; DB schema docs (#89).</p>
-        <p style="margin-bottom:0;color:#475569;font-size:0.86rem;"><strong>Wednesday slot:</strong> Password crypto upgrade, brute-force lockout concurrency &amp; deactivation revocation.</p>
-      </div>
-      <div class="card">
-        <h3><a href="gabriela-pricop.html">Gabriela Pricop →</a> <span class="badge">17 commits</span></h3>
-        <p><strong>Owns:</strong> Shared CSRF API client facade (<code>api/client.ts</code>, #77), storage-free server-backed auth &amp; role routing (<code>auth.ts</code>, <code>App.tsx</code>, <code>LoginPage</code>, <code>ChangePassword</code>, #76), Vitest/Testing Library + Playwright E2E harness, and resident/admin issue page UIs.</p>
-        <p style="margin-bottom:0;color:#475569;font-size:0.86rem;"><strong>Wednesday slot:</strong> Zero-localStorage auth, CSRF client facade &amp; automated frontend security tests.</p>
-      </div>
-      <div class="card">
-        <h3><a href="daniel-moisei.html">Daniel Moisei →</a> <span class="badge">15 commits</span></h3>
-        <p><strong>Owns:</strong> Backend Clean Architecture scaffold &amp; EF Core ERD/migrations (#73), hardened seeding + Postgres tests (#90), tenant-scoped <code>/api/issues</code> backend (#117), and live frontend issues + Kanban triage board with Command Pattern &amp; rollback (#95/#118).</p>
-        <p style="margin-bottom:0;color:#475569;font-size:0.86rem;"><strong>Wednesday slot:</strong> Clean Architecture/ERD, building-scoped issue isolation &amp; Command Pattern Kanban rollback.</p>
-      </div>
-      <div class="card">
-        <h3><a href="loredana-toderita.html">Loredana Toderita (Tacu) →</a> <span class="badge">15 commits</span></h3>
-        <p><strong>Owns:</strong> Account active state migration, <code>SessionAuthorizationService</code>, <code>/api/auth/me</code> &amp; forced first-login password change (#94), <code>POST/GET /api/residents</code> &amp; <code>/api/apartments</code>, accessible resident CRUD dialogs (#81), and live Residents directory wiring + 401 PII eviction (#82, PR #37).</p>
-        <p style="margin-bottom:0;color:#475569;font-size:0.86rem;"><strong>Wednesday slot:</strong> Session state enforcement, forced password change &amp; full-stack accessible Resident CRUD.</p>
-      </div>
-    </div>
-  </section>
+    </header>
 
-  <section class="section">
-    <h2>2. UML Deployment &amp; Security Trust Boundaries</h2>
-    <p>Shows how network isolation, TLS termination, proxy header sanitization, Data Protection persistence, and 3-role PostgreSQL least privilege enforce defense in depth.</p>
-    <div class="svg-wrap">
-<svg viewBox="0 0 980 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="UML Deployment and Trust Boundary Diagram">
-  <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
-    </marker>
-    <marker id="arrowTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0a6e5f"/>
-    </marker>
-    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
-    </marker>
-  </defs>
-  <rect x="0" y="0" width="980" height="420" rx="10" fill="#ffffff"/>
-  <text x="20" y="28" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#0f172a">UML Deployment &amp; Security Trust Boundaries (Docker Compose Stack)</text>
+    <main class="container">
+      <section class="hero">
+        <p class="hero-eyebrow">
+          Master Presentation Hub · Locatarius Security &amp; Architecture
+        </p>
+        <h1>
+          How Everything Connects: Architecture, Security &amp; Design Patterns
+        </h1>
+        <p>
+          Standalone team briefing for Wednesday's final defense. Use the top
+          bar to open each member's individual contribution sheet with exact
+          code excerpts, commit history, and GitHub links. All UML diagrams
+          below are inline vector SVGs — ready to screenshot straight into
+          slides.
+        </p>
+        <div class="meta-row">
+          <span class="pill">5 Team Members</span>
+          <span class="pill">110 Non-Merge Commits</span>
+          <span class="pill"
+            >React 19 + ASP.NET Core 10 + PostgreSQL 18 + nginx TLS</span
+          >
+          <span class="pill"
+            ><a
+              href="https://github.com/yoda-dinmd/Locatarius"
+              target="_blank"
+              rel="noopener"
+              style="color: #99f6e4"
+              >GitHub Repository ↗</a
+            ></span
+          >
+        </div>
+      </section>
 
-  <!-- Browser Zone -->
-  <rect x="20" y="50" width="165" height="340" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="6 4" stroke-width="1.5"/>
-  <text x="34" y="72" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#475569">UNTRUSTED CLIENT</text>
-  <rect x="34" y="95" width="137" height="125" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
-  <text x="102" y="116" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" fill="#475569">&laquo;device&raquo;</text>
-  <text x="102" y="134" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Browser (SPA)</text>
-  <text x="44" y="156" font-family="Consolas, monospace" font-size="10" fill="#0a6e5f">__Host-locatarius</text>
-  <text x="44" y="171" font-family="Segoe UI, sans-serif" font-size="10" fill="#334155">HttpOnly + Secure</text>
-  <text x="44" y="186" font-family="Consolas, monospace" font-size="10" fill="#0a6e5f">X-CSRF-TOKEN (RAM)</text>
-  <text x="44" y="201" font-family="Segoe UI, sans-serif" font-size="10" fill="#b91c1c">0 localStorage secrets</text>
+      <section class="section">
+        <h2>
+          1. Team Ownership Map (Click Any Member for Their Personal Sheet)
+        </h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>
+              <a href="victor-gafenco.html">Victor Gafenco →</a>
+              <span class="badge">35 commits</span>
+            </h3>
+            <p>
+              <strong>Owns:</strong> Local HTTPS nginx reverse proxy &amp;
+              Docker isolation (#78), PostgreSQL 3-role privilege separation,
+              CSP headers, redacted <code>SecurityAuditLogger</code>, full E2E
+              Docker HTTPS smoke suite (#86), NuGet CVE patching (#120), CI/CD
+              &amp; threat model.
+            </p>
+            <p style="margin-bottom: 0; color: #475569; font-size: 0.86rem">
+              <strong>Wednesday slot:</strong> Architecture/Trust boundaries, DB
+              least privilege, CSP, audit redaction &amp; live CI/smoke proof.
+            </p>
+          </div>
+          <div class="card">
+            <h3>
+              <a href="gabriel-balan.html">Gabriel Balan →</a>
+              <span class="badge">28 commits</span>
+            </h3>
+            <p>
+              <strong>Owns:</strong> <code>PBKDF2-HMAC-SHA512</code> (220k
+              iterations + login rehash, #74/#116), core cookie auth &amp;
+              PostgreSQL <code>FOR UPDATE</code> lockout engine (#75),
+              <code>ApiErrors</code>/<code>SessionCookieOptions</code>
+              factories, <code>PUT/DELETE /api/residents/{id}</code> with atomic
+              session revocation (#116), Transparency UI &amp; DB schema docs
+              (#89).
+            </p>
+            <p style="margin-bottom: 0; color: #475569; font-size: 0.86rem">
+              <strong>Wednesday slot:</strong> Password crypto upgrade,
+              brute-force lockout concurrency &amp; deactivation revocation.
+            </p>
+          </div>
+          <div class="card">
+            <h3>
+              <a href="gabriela-pricop.html">Gabriela Pricop →</a>
+              <span class="badge">17 commits</span>
+            </h3>
+            <p>
+              <strong>Owns:</strong> Shared CSRF API client facade
+              (<code>api/client.ts</code>, #77), storage-free server-backed auth
+              &amp; role routing (<code>auth.ts</code>, <code>App.tsx</code>,
+              <code>LoginPage</code>, <code>ChangePassword</code>, #76),
+              Vitest/Testing Library + Playwright E2E harness, and
+              resident/admin issue page UIs.
+            </p>
+            <p style="margin-bottom: 0; color: #475569; font-size: 0.86rem">
+              <strong>Wednesday slot:</strong> Zero-localStorage auth, CSRF
+              client facade &amp; automated frontend security tests.
+            </p>
+          </div>
+          <div class="card">
+            <h3>
+              <a href="daniel-moisei.html">Daniel Moisei →</a>
+              <span class="badge">15 commits</span>
+            </h3>
+            <p>
+              <strong>Owns:</strong> Backend Clean Architecture scaffold &amp;
+              EF Core ERD/migrations (#73), hardened seeding + Postgres tests
+              (#90), tenant-scoped <code>/api/issues</code> backend (#117), and
+              live frontend issues + Kanban triage board with Command Pattern
+              &amp; rollback (#95/#118).
+            </p>
+            <p style="margin-bottom: 0; color: #475569; font-size: 0.86rem">
+              <strong>Wednesday slot:</strong> Clean Architecture/ERD,
+              building-scoped issue isolation &amp; Command Pattern Kanban
+              rollback.
+            </p>
+          </div>
+          <div class="card">
+            <h3>
+              <a href="loredana-tacu.html">Loredana Tacu →</a>
+              <span class="badge">15 commits</span>
+            </h3>
+            <p>
+              <strong>Owns:</strong> Account active state migration,
+              <code>SessionAuthorizationService</code>,
+              <code>/api/auth/me</code> &amp; forced first-login password change
+              (#94), <code>POST/GET /api/residents</code> &amp;
+              <code>/api/apartments</code>, accessible resident CRUD dialogs
+              (#81), and live Residents directory wiring + 401 PII eviction
+              (#82, PR #37).
+            </p>
+            <p style="margin-bottom: 0; color: #475569; font-size: 0.86rem">
+              <strong>Wednesday slot:</strong> Session state enforcement, forced
+              password change &amp; full-stack accessible Resident CRUD.
+            </p>
+          </div>
+        </div>
+      </section>
 
-  <!-- Edge Proxy -->
-  <rect x="225" y="50" width="185" height="340" rx="10" fill="#ecfdf5" stroke="#0a6e5f" stroke-width="2"/>
-  <text x="240" y="72" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#065f46">TRUST BOUNDARY 1 (EDGE)</text>
-  <rect x="240" y="95" width="155" height="175" rx="8" fill="#ffffff" stroke="#0a6e5f" stroke-width="1.5"/>
-  <text x="317" y="116" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" fill="#065f46">&laquo;container&raquo;</text>
-  <text x="317" y="134" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#0f172a">nginx:1.28</text>
-  <text x="250" y="156" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#334155">• Only exposed ports (80/443)</text>
-  <text x="250" y="172" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#334155">• HTTP 301 → HTTPS TLS 1.2/1.3</text>
-  <text x="250" y="188" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#334155">• Injects CSP, nosniff, no-ref</text>
-  <text x="250" y="204" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#334155">• Overwrites X-Forwarded-*</text>
-  <text x="250" y="220" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#334155">• Static IP: 172.28.0.10</text>
-  <text x="250" y="236" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#334155">• /api/* → backend:8080</text>
-  <text x="250" y="252" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#334155">• /* → frontend:80</text>
+      <section class="section">
+        <h2>2. UML Deployment &amp; Security Trust Boundaries</h2>
+        <p>
+          Shows how network isolation, TLS termination, proxy header
+          sanitization, Data Protection persistence, and 3-role PostgreSQL least
+          privilege enforce defense in depth.
+        </p>
+        <div class="svg-wrap">
+          <svg
+            viewBox="0 0 980 420"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="UML Deployment and Trust Boundary Diagram"
+          >
+            <defs>
+              <marker
+                id="arrow"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a" />
+              </marker>
+              <marker
+                id="arrowTeal"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0a6e5f" />
+              </marker>
+              <marker
+                id="arrowAmber"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309" />
+              </marker>
+            </defs>
+            <rect x="0" y="0" width="980" height="420" rx="10" fill="#ffffff" />
+            <text
+              x="20"
+              y="28"
+              font-family="Segoe UI, sans-serif"
+              font-size="14"
+              font-weight="700"
+              fill="#0f172a"
+            >
+              UML Deployment &amp; Security Trust Boundaries (Docker Compose
+              Stack)
+            </text>
 
-  <!-- Internal Docker Network -->
-  <rect x="445" y="50" width="515" height="340" rx="10" fill="#f0f9ff" stroke="#0369a1" stroke-dasharray="6 4" stroke-width="1.5"/>
-  <text x="460" y="72" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#075985">INTERNAL DOCKER NETWORK (NO HOST-PUBLISHED APP PORTS)</text>
+            <!-- Browser Zone -->
+            <rect
+              x="20"
+              y="50"
+              width="165"
+              height="340"
+              rx="10"
+              fill="#f8fafc"
+              stroke="#94a3b8"
+              stroke-dasharray="6 4"
+              stroke-width="1.5"
+            />
+            <text
+              x="34"
+              y="72"
+              font-family="Segoe UI, sans-serif"
+              font-size="11"
+              font-weight="700"
+              fill="#475569"
+            >
+              UNTRUSTED CLIENT
+            </text>
+            <rect
+              x="34"
+              y="95"
+              width="137"
+              height="125"
+              rx="8"
+              fill="#ffffff"
+              stroke="#0f172a"
+              stroke-width="1.5"
+            />
+            <text
+              x="102"
+              y="116"
+              text-anchor="middle"
+              font-family="Segoe UI, sans-serif"
+              font-size="11"
+              fill="#475569"
+            >
+              &laquo;device&raquo;
+            </text>
+            <text
+              x="102"
+              y="134"
+              text-anchor="middle"
+              font-family="Segoe UI, sans-serif"
+              font-size="13"
+              font-weight="700"
+              fill="#0f172a"
+            >
+              Browser (SPA)
+            </text>
+            <text
+              x="44"
+              y="156"
+              font-family="Consolas, monospace"
+              font-size="10"
+              fill="#0a6e5f"
+            >
+              __Host-locatarius
+            </text>
+            <text
+              x="44"
+              y="171"
+              font-family="Segoe UI, sans-serif"
+              font-size="10"
+              fill="#334155"
+            >
+              HttpOnly + Secure
+            </text>
+            <text
+              x="44"
+              y="186"
+              font-family="Consolas, monospace"
+              font-size="10"
+              fill="#0a6e5f"
+            >
+              X-CSRF-TOKEN (RAM)
+            </text>
+            <text
+              x="44"
+              y="201"
+              font-family="Segoe UI, sans-serif"
+              font-size="10"
+              fill="#b91c1c"
+            >
+              0 localStorage secrets
+            </text>
 
-  <!-- Frontend container -->
-  <rect x="462" y="88" width="205" height="82" rx="8" fill="#ffffff" stroke="#0369a1" stroke-width="1.5"/>
-  <text x="564" y="106" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#0369a1">&laquo;container&raquo; internal :80</text>
-  <text x="564" y="124" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">frontend (React + Vite)</text>
-  <text x="474" y="144" font-family="Segoe UI, sans-serif" font-size="10" fill="#334155">Static SPA bundle + /health/live</text>
-  <text x="474" y="159" font-family="Segoe UI, sans-serif" font-size="10" fill="#334155">Zero host ports exposed</text>
+            <!-- Edge Proxy -->
+            <rect
+              x="225"
+              y="50"
+              width="185"
+              height="340"
+              rx="10"
+              fill="#ecfdf5"
+              stroke="#0a6e5f"
+              stroke-width="2"
+            />
+            <text
+              x="240"
+              y="72"
+              font-family="Segoe UI, sans-serif"
+              font-size="11"
+              font-weight="700"
+              fill="#065f46"
+            >
+              TRUST BOUNDARY 1 (EDGE)
+            </text>
+            <rect
+              x="240"
+              y="95"
+              width="155"
+              height="175"
+              rx="8"
+              fill="#ffffff"
+              stroke="#0a6e5f"
+              stroke-width="1.5"
+            />
+            <text
+              x="317"
+              y="116"
+              text-anchor="middle"
+              font-family="Segoe UI, sans-serif"
+              font-size="11"
+              fill="#065f46"
+            >
+              &laquo;container&raquo;
+            </text>
+            <text
+              x="317"
+              y="134"
+              text-anchor="middle"
+              font-family="Segoe UI, sans-serif"
+              font-size="13"
+              font-weight="700"
+              fill="#0f172a"
+            >
+              nginx:1.28
+            </text>
+            <text
+              x="250"
+              y="156"
+              font-family="Segoe UI, sans-serif"
+              font-size="10.5"
+              fill="#334155"
+            >
+              • Only exposed ports (80/443)
+            </text>
+            <text
+              x="250"
+              y="172"
+              font-family="Segoe UI, sans-serif"
+              font-size="10.5"
+              fill="#334155"
+            >
+              • HTTP 301 → HTTPS TLS 1.2/1.3
+            </text>
+            <text
+              x="250"
+              y="188"
+              font-family="Segoe UI, sans-serif"
+              font-size="10.5"
+              fill="#334155"
+            >
+              • Injects CSP, nosniff, no-ref
+            </text>
+            <text
+              x="250"
+              y="204"
+              font-family="Segoe UI, sans-serif"
+              font-size="10.5"
+              fill="#334155"
+            >
+              • Overwrites X-Forwarded-*
+            </text>
+            <text
+              x="250"
+              y="220"
+              font-family="Segoe UI, sans-serif"
+              font-size="10.5"
+              fill="#334155"
+            >
+              • Static IP: 172.28.0.10
+            </text>
+            <text
+              x="250"
+              y="236"
+              font-family="Segoe UI, sans-serif"
+              font-size="10.5"
+              fill="#334155"
+            >
+              • /api/* → backend:8080
+            </text>
+            <text
+              x="250"
+              y="252"
+              font-family="Segoe UI, sans-serif"
+              font-size="10.5"
+              fill="#334155"
+            >
+              • /* → frontend:80
+            </text>
 
-  <!-- Backend container -->
-  <rect x="462" y="186" width="205" height="128" rx="8" fill="#ffffff" stroke="#0a6e5f" stroke-width="1.8"/>
-  <text x="564" y="204" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#0a6e5f">&laquo;container&raquo; internal :8080</text>
-  <text x="564" y="222" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">backend (ASP.NET Core 10)</text>
-  <text x="474" y="242" font-family="Segoe UI, sans-serif" font-size="10" fill="#334155">• Trusts ONLY 172.28.0.10 proxy</text>
-  <text x="474" y="256" font-family="Segoe UI, sans-serif" font-size="10" fill="#334155">• 10/min IP login rate limiter</text>
-  <text x="474" y="270" font-family="Segoe UI, sans-serif" font-size="10" fill="#334155">• CSRF + 16 KiB body cap + RBAC</text>
-  <text x="474" y="284" font-family="Segoe UI, sans-serif" font-size="10" fill="#334155">• Redacted SecurityAuditLogger</text>
-  <text x="474" y="298" font-family="Segoe UI, sans-serif" font-size="10" fill="#0a6e5f">• DB Role: locatarius_app (DML only)</text>
+            <!-- Internal Docker Network -->
+            <rect
+              x="445"
+              y="50"
+              width="515"
+              height="340"
+              rx="10"
+              fill="#f0f9ff"
+              stroke="#0369a1"
+              stroke-dasharray="6 4"
+              stroke-width="1.5"
+            />
+            <text
+              x="460"
+              y="72"
+              font-family="Segoe UI, sans-serif"
+              font-size="11"
+              font-weight="700"
+              fill="#075985"
+            >
+              INTERNAL DOCKER NETWORK (NO HOST-PUBLISHED APP PORTS)
+            </text>
 
-  <!-- DataProtection volume -->
-  <rect x="462" y="328" width="205" height="46" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
-  <text x="564" y="348" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#92400e">Volume: dataprotection</text>
-  <text x="564" y="364" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#78350f">Persists CSRF/antiforgery keys</text>
+            <!-- Frontend container -->
+            <rect
+              x="462"
+              y="88"
+              width="205"
+              height="82"
+              rx="8"
+              fill="#ffffff"
+              stroke="#0369a1"
+              stroke-width="1.5"
+            />
+            <text
+              x="564"
+              y="106"
+              text-anchor="middle"
+              font-family="Segoe UI, sans-serif"
+              font-size="10.5"
+              fill="#0369a1"
+            >
+              &laquo;container&raquo; internal :80
+            </text>
+            <text
+              x="564"
+              y="124"
+              text-anchor="middle"
+              font-family="Segoe UI, sans-serif"
+              font-size="12.5"
+              font-weight="700"
+              fill="#0f172a"
+            >
+              frontend (React + Vite)
+            </text>
+            <text
+              x="474"
+              y="144"
+              font-family="Segoe UI, sans-serif"
+              font-size="10"
+              fill="#334155"
+            >
+              Static SPA bundle + /health/live
+            </text>
+            <text
+              x="474"
+              y="159"
+              font-family="Segoe UI, sans-serif"
+              font-size="10"
+              fill="#334155"
+            >
+              Zero host ports exposed
+            </text>
 
-  <!-- PostgreSQL container -->
-  <rect x="708" y="186" width="235" height="188" rx="8" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
-  <text x="825" y="205" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#475569">&laquo;database&raquo; pgdata18 volume</text>
-  <text x="825" y="224" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#0f172a">PostgreSQL 18</text>
-  <rect x="722" y="236" width="207" height="36" rx="5" fill="#fef2f2" stroke="#fca5a5"/>
-  <text x="730" y="251" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#991b1b">locatarius_admin</text>
-  <text x="730" y="264" font-family="Segoe UI, sans-serif" font-size="9.5" fill="#7f1d1d">Bootstrap &amp; grants only (never API)</text>
-  <rect x="722" y="280" width="207" height="36" rx="5" fill="#fffbeb" stroke="#fcd34d"/>
-  <text x="730" y="295" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#92400e">locatarius_migrator</text>
-  <text x="730" y="308" font-family="Segoe UI, sans-serif" font-size="9.5" fill="#78350f">Non-superuser DDL + seeding job</text>
-  <rect x="722" y="324" width="207" height="38" rx="5" fill="#ecfdf5" stroke="#6ee7b7"/>
-  <text x="730" y="339" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#065f46">locatarius_app</text>
-  <text x="730" y="352" font-family="Segoe UI, sans-serif" font-size="9.5" fill="#065f46">SELECT/INS/UPD/DEL only (no DDL/EF)</text>
+            <!-- Backend container -->
+            <rect
+              x="462"
+              y="186"
+              width="205"
+              height="128"
+              rx="8"
+              fill="#ffffff"
+              stroke="#0a6e5f"
+              stroke-width="1.8"
+            />
+            <text
+              x="564"
+              y="204"
+              text-anchor="middle"
+              font-family="Segoe UI, sans-serif"
+              font-size="10.5"
+              fill="#0a6e5f"
+            >
+              &laquo;container&raquo; internal :8080
+            </text>
+            <text
+              x="564"
+              y="222"
+              text-anchor="middle"
+              font-family="Segoe UI, sans-serif"
+              font-size="12.5"
+              font-weight="700"
+              fill="#0f172a"
+            >
+              backend (ASP.NET Core 10)
+            </text>
+            <text
+              x="474"
+              y="242"
+              font-family="Segoe UI, sans-serif"
+              font-size="10"
+              fill="#334155"
+            >
+              • Trusts ONLY 172.28.0.10 proxy
+            </text>
+            <text
+              x="474"
+              y="256"
+              font-family="Segoe UI, sans-serif"
+              font-size="10"
+              fill="#334155"
+            >
+              • 10/min IP login rate limiter
+            </text>
+            <text
+              x="474"
+              y="270"
+              font-family="Segoe UI, sans-serif"
+              font-size="10"
+              fill="#334155"
+            >
+              • CSRF + 16 KiB body cap + RBAC
+            </text>
+            <text
+              x="474"
+              y="284"
+              font-family="Segoe UI, sans-serif"
+              font-size="10"
+              fill="#334155"
+            >
+              • Redacted SecurityAuditLogger
+            </text>
+            <text
+              x="474"
+              y="298"
+              font-family="Segoe UI, sans-serif"
+              font-size="10"
+              fill="#0a6e5f"
+            >
+              • DB Role: locatarius_app (DML only)
+            </text>
 
-  <!-- One-shot init jobs -->
-  <rect x="708" y="88" width="235" height="72" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
-  <text x="825" y="106" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#92400e">Startup Init Chain (Exit on Done)</text>
-  <text x="825" y="124" text-anchor="middle" font-family="Consolas, monospace" font-size="10" fill="#78350f">db-provision → db-migrator → db-grants</text>
-  <text x="825" y="144" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" fill="#78350f">Applies roles, EF migrations, &amp; table DML grants</text>
+            <!-- DataProtection volume -->
+            <rect
+              x="462"
+              y="328"
+              width="205"
+              height="46"
+              rx="8"
+              fill="#fffbeb"
+              stroke="#d97706"
+              stroke-width="1.3"
+            />
+            <text
+              x="564"
+              y="348"
+              text-anchor="middle"
+              font-family="Segoe UI, sans-serif"
+              font-size="11"
+              font-weight="700"
+              fill="#92400e"
+            >
+              Volume: dataprotection
+            </text>
+            <text
+              x="564"
+              y="364"
+              text-anchor="middle"
+              font-family="Segoe UI, sans-serif"
+              font-size="10"
+              fill="#78350f"
+            >
+              Persists CSRF/antiforgery keys
+            </text>
 
-  <!-- Arrows -->
-  <line x1="171" y1="155" x2="238" y2="155" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arrow)"/>
-  <text x="204" y="145" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" font-weight="700" fill="#0f172a">HTTPS</text>
+            <!-- PostgreSQL container -->
+            <rect
+              x="708"
+              y="186"
+              width="235"
+              height="188"
+              rx="8"
+              fill="#ffffff"
+              stroke="#1e293b"
+              stroke-width="1.8"
+            />
+            <text
+              x="825"
+              y="205"
+              text-anchor="middle"
+              font-family="Segoe UI, sans-serif"
+              font-size="10.5"
+              fill="#475569"
+            >
+              &laquo;database&raquo; pgdata18 volume
+            </text>
+            <text
+              x="825"
+              y="224"
+              text-anchor="middle"
+              font-family="Segoe UI, sans-serif"
+              font-size="13"
+              font-weight="700"
+              fill="#0f172a"
+            >
+              PostgreSQL 18
+            </text>
+            <rect
+              x="722"
+              y="236"
+              width="207"
+              height="36"
+              rx="5"
+              fill="#fef2f2"
+              stroke="#fca5a5"
+            />
+            <text
+              x="730"
+              y="251"
+              font-family="Consolas, monospace"
+              font-size="10"
+              font-weight="700"
+              fill="#991b1b"
+            >
+              locatarius_admin
+            </text>
+            <text
+              x="730"
+              y="264"
+              font-family="Segoe UI, sans-serif"
+              font-size="9.5"
+              fill="#7f1d1d"
+            >
+              Bootstrap &amp; grants only (never API)
+            </text>
+            <rect
+              x="722"
+              y="280"
+              width="207"
+              height="36"
+              rx="5"
+              fill="#fffbeb"
+              stroke="#fcd34d"
+            />
+            <text
+              x="730"
+              y="295"
+              font-family="Consolas, monospace"
+              font-size="10"
+              font-weight="700"
+              fill="#92400e"
+            >
+              locatarius_migrator
+            </text>
+            <text
+              x="730"
+              y="308"
+              font-family="Segoe UI, sans-serif"
+              font-size="9.5"
+              fill="#78350f"
+            >
+              Non-superuser DDL + seeding job
+            </text>
+            <rect
+              x="722"
+              y="324"
+              width="207"
+              height="38"
+              rx="5"
+              fill="#ecfdf5"
+              stroke="#6ee7b7"
+            />
+            <text
+              x="730"
+              y="339"
+              font-family="Consolas, monospace"
+              font-size="10"
+              font-weight="700"
+              fill="#065f46"
+            >
+              locatarius_app
+            </text>
+            <text
+              x="730"
+              y="352"
+              font-family="Segoe UI, sans-serif"
+              font-size="9.5"
+              fill="#065f46"
+            >
+              SELECT/INS/UPD/DEL only (no DDL/EF)
+            </text>
 
-  <path d="M 395 140 L 428 140 L 428 128 L 460 128" fill="none" stroke="#0369a1" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <path d="M 395 215 L 428 215 L 428 240 L 460 240" fill="none" stroke="#0a6e5f" stroke-width="1.8" marker-end="url(#arrowTeal)"/>
-  <text x="427" y="232" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" fill="#0a6e5f">/api/</text>
+            <!-- One-shot init jobs -->
+            <rect
+              x="708"
+              y="88"
+              width="235"
+              height="72"
+              rx="8"
+              fill="#fffbeb"
+              stroke="#d97706"
+              stroke-width="1.3"
+            />
+            <text
+              x="825"
+              y="106"
+              text-anchor="middle"
+              font-family="Segoe UI, sans-serif"
+              font-size="10.5"
+              font-weight="700"
+              fill="#92400e"
+            >
+              Startup Init Chain (Exit on Done)
+            </text>
+            <text
+              x="825"
+              y="124"
+              text-anchor="middle"
+              font-family="Consolas, monospace"
+              font-size="10"
+              fill="#78350f"
+            >
+              db-provision → db-migrator → db-grants
+            </text>
+            <text
+              x="825"
+              y="144"
+              text-anchor="middle"
+              font-family="Segoe UI, sans-serif"
+              font-size="9.5"
+              fill="#78350f"
+            >
+              Applies roles, EF migrations, &amp; table DML grants
+            </text>
 
-  <line x1="667" y1="260" x2="706" y2="342" stroke="#0a6e5f" stroke-width="1.8" marker-end="url(#arrowTeal)"/>
-  <line x1="564" y1="314" x2="564" y2="326" stroke="#b45309" stroke-width="1.4" marker-end="url(#arrowAmber)"/>
-  <line x1="825" y1="160" x2="825" y2="184" stroke="#b45309" stroke-width="1.6" marker-end="url(#arrowAmber)"/>
-</svg>
-</div>
-  </section>
+            <!-- Arrows -->
+            <line
+              x1="171"
+              y1="155"
+              x2="238"
+              y2="155"
+              stroke="#0f172a"
+              stroke-width="1.8"
+              marker-end="url(#arrow)"
+            />
+            <text
+              x="204"
+              y="145"
+              text-anchor="middle"
+              font-family="Segoe UI, sans-serif"
+              font-size="9.5"
+              font-weight="700"
+              fill="#0f172a"
+            >
+              HTTPS
+            </text>
 
-  <section class="section">
-    <h2>3. UML Sequence Diagram — End-to-End Lifecycle</h2>
-    <p>Trace of the exact live demo flow: Admin onboarding → Resident creation → Restricted session RBAC block → Issue reporting &amp; triage → Resident deactivation → Instant <code>401</code> session revocation + redacted audit logging.</p>
-    <div class="svg-wrap">
-<svg viewBox="0 0 980 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="UML Sequence Diagram for Onboarding, Issues, and Session Revocation">
-  <defs>
-    <marker id="seqArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
-    </marker>
-    <marker id="seqGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0a6e5f"/>
-    </marker>
-    <marker id="seqRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
-    </marker>
-  </defs>
-  <rect x="0" y="0" width="980" height="480" rx="10" fill="#ffffff"/>
-  <text x="20" y="26" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#0f172a">UML Sequence Diagram — End-to-End Auth, Onboarding, Issues &amp; Instant Revocation</text>
+            <path
+              d="M 395 140 L 428 140 L 428 128 L 460 128"
+              fill="none"
+              stroke="#0369a1"
+              stroke-width="1.6"
+              marker-end="url(#arrow)"
+            />
+            <path
+              d="M 395 215 L 428 215 L 428 240 L 460 240"
+              fill="none"
+              stroke="#0a6e5f"
+              stroke-width="1.8"
+              marker-end="url(#arrowTeal)"
+            />
+            <text
+              x="427"
+              y="232"
+              text-anchor="middle"
+              font-family="Consolas, monospace"
+              font-size="9.5"
+              fill="#0a6e5f"
+            >
+              /api/
+            </text>
 
-  <!-- Lifelines -->
-  <g font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">
-    <rect x="25" y="42" width="130" height="32" rx="6" fill="#0b2220"/><text x="90" y="62" fill="#fff">Admin Browser</text>
-    <rect x="200" y="42" width="140" height="32" rx="6" fill="#1e3a8a"/><text x="270" y="62" fill="#fff">Resident Browser</text>
-    <rect x="395" y="42" width="150" height="32" rx="6" fill="#0a6e5f"/><text x="470" y="62" fill="#fff">ASP.NET Core API</text>
-    <rect x="605" y="42" width="150" height="32" rx="6" fill="#334155"/><text x="680" y="62" fill="#fff">PostgreSQL 18</text>
-    <rect x="810" y="42" width="145" height="32" rx="6" fill="#7c2d12"/><text x="882" y="62" fill="#fff">SecurityAuditLog</text>
-  </g>
-  <g stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 5">
-    <line x1="90" y1="74" x2="90" y2="462"/>
-    <line x1="270" y1="74" x2="270" y2="462"/>
-    <line x1="470" y1="74" x2="470" y2="462"/>
-    <line x1="680" y1="74" x2="680" y2="462"/>
-    <line x1="882" y1="74" x2="882" y2="462"/>
-  </g>
+            <line
+              x1="667"
+              y1="260"
+              x2="706"
+              y2="342"
+              stroke="#0a6e5f"
+              stroke-width="1.8"
+              marker-end="url(#arrowTeal)"
+            />
+            <line
+              x1="564"
+              y1="314"
+              x2="564"
+              y2="326"
+              stroke="#b45309"
+              stroke-width="1.4"
+              marker-end="url(#arrowAmber)"
+            />
+            <line
+              x1="825"
+              y1="160"
+              x2="825"
+              y2="184"
+              stroke="#b45309"
+              stroke-width="1.6"
+              marker-end="url(#arrowAmber)"
+            />
+          </svg>
+        </div>
+      </section>
 
-  <!-- Step 1 -->
-  <line x1="90" y1="102" x2="466" y2="102" stroke="#0f172a" stroke-width="1.5" marker-end="url(#seqArrow)"/>
-  <text x="102" y="96" font-family="Consolas, monospace" font-size="10" fill="#0f172a">1. POST /api/auth/login + X-CSRF-TOKEN</text>
-  <line x1="470" y1="120" x2="676" y2="120" stroke="#0a6e5f" stroke-width="1.5" marker-end="url(#seqGreen)"/>
-  <text x="480" y="114" font-family="Segoe UI, sans-serif" font-size="10" fill="#065f46">FOR UPDATE lock + PBKDF2-SHA512 verify + insert PasswordChange session</text>
-  <line x1="470" y1="138" x2="94" y2="138" stroke="#0a6e5f" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#seqGreen)"/>
-  <text x="102" y="133" font-family="Consolas, monospace" font-size="10" fill="#065f46">200 { next: "change_password" } + Set-Cookie __Host-locatarius</text>
+      <section class="section">
+        <h2>3. UML Sequence Diagram — End-to-End Lifecycle</h2>
+        <p>
+          Trace of the exact live demo flow: Admin onboarding → Resident
+          creation → Restricted session RBAC block → Issue reporting &amp;
+          triage → Resident deactivation → Instant <code>401</code> session
+          revocation + redacted audit logging.
+        </p>
+        <div class="svg-wrap">
+          <svg
+            viewBox="0 0 980 480"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="UML Sequence Diagram for Onboarding, Issues, and Session Revocation"
+          >
+            <defs>
+              <marker
+                id="seqArrow"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto"
+              >
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a" />
+              </marker>
+              <marker
+                id="seqGreen"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto"
+              >
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0a6e5f" />
+              </marker>
+              <marker
+                id="seqRed"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto"
+              >
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c" />
+              </marker>
+            </defs>
+            <rect x="0" y="0" width="980" height="480" rx="10" fill="#ffffff" />
+            <text
+              x="20"
+              y="26"
+              font-family="Segoe UI, sans-serif"
+              font-size="14"
+              font-weight="700"
+              fill="#0f172a"
+            >
+              UML Sequence Diagram — End-to-End Auth, Onboarding, Issues &amp;
+              Instant Revocation
+            </text>
 
-  <!-- Step 2 -->
-  <line x1="90" y1="164" x2="466" y2="164" stroke="#0f172a" stroke-width="1.5" marker-end="url(#seqArrow)"/>
-  <text x="102" y="158" font-family="Consolas, monospace" font-size="10" fill="#0f172a">2. POST /api/auth/change-password → rotates to Full session</text>
-  <line x1="470" y1="176" x2="878" y2="176" stroke="#b45309" stroke-width="1.3" marker-end="url(#seqArrow)"/>
-  <text x="692" y="170" font-family="Consolas, monospace" font-size="9.5" fill="#92400e">AUTH_PASSWORD_CHANGED (UUID)</text>
+            <!-- Lifelines -->
+            <g
+              font-family="Segoe UI, sans-serif"
+              font-size="11.5"
+              font-weight="700"
+              text-anchor="middle"
+            >
+              <rect
+                x="25"
+                y="42"
+                width="130"
+                height="32"
+                rx="6"
+                fill="#0b2220"
+              />
+              <text x="90" y="62" fill="#fff">Admin Browser</text>
+              <rect
+                x="200"
+                y="42"
+                width="140"
+                height="32"
+                rx="6"
+                fill="#1e3a8a"
+              />
+              <text x="270" y="62" fill="#fff">Resident Browser</text>
+              <rect
+                x="395"
+                y="42"
+                width="150"
+                height="32"
+                rx="6"
+                fill="#0a6e5f"
+              />
+              <text x="470" y="62" fill="#fff">ASP.NET Core API</text>
+              <rect
+                x="605"
+                y="42"
+                width="150"
+                height="32"
+                rx="6"
+                fill="#334155"
+              />
+              <text x="680" y="62" fill="#fff">PostgreSQL 18</text>
+              <rect
+                x="810"
+                y="42"
+                width="145"
+                height="32"
+                rx="6"
+                fill="#7c2d12"
+              />
+              <text x="882" y="62" fill="#fff">SecurityAuditLog</text>
+            </g>
+            <g stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 5">
+              <line x1="90" y1="74" x2="90" y2="462" />
+              <line x1="270" y1="74" x2="270" y2="462" />
+              <line x1="470" y1="74" x2="470" y2="462" />
+              <line x1="680" y1="74" x2="680" y2="462" />
+              <line x1="882" y1="74" x2="882" y2="462" />
+            </g>
 
-  <!-- Step 3 -->
-  <line x1="90" y1="205" x2="466" y2="205" stroke="#0f172a" stroke-width="1.5" marker-end="url(#seqArrow)"/>
-  <text x="102" y="199" font-family="Consolas, monospace" font-size="10" fill="#0f172a">3. POST /api/residents (firstName, lastName, email, aptId, tempPass)</text>
-  <line x1="470" y1="222" x2="676" y2="222" stroke="#0a6e5f" stroke-width="1.5" marker-end="url(#seqGreen)"/>
-  <text x="480" y="216" font-family="Segoe UI, sans-serif" font-size="10" fill="#065f46">Verify Building.AdminId + atomic insert User/Role/Credential → 201 Created</text>
-  <line x1="470" y1="236" x2="878" y2="236" stroke="#b45309" stroke-width="1.3" marker-end="url(#seqArrow)"/>
-  <text x="692" y="231" font-family="Consolas, monospace" font-size="9.5" fill="#92400e">RESIDENT_CREATED (adminId, resId)</text>
+            <!-- Step 1 -->
+            <line
+              x1="90"
+              y1="102"
+              x2="466"
+              y2="102"
+              stroke="#0f172a"
+              stroke-width="1.5"
+              marker-end="url(#seqArrow)"
+            />
+            <text
+              x="102"
+              y="96"
+              font-family="Consolas, monospace"
+              font-size="10"
+              fill="#0f172a"
+            >
+              1. POST /api/auth/login + X-CSRF-TOKEN
+            </text>
+            <line
+              x1="470"
+              y1="120"
+              x2="676"
+              y2="120"
+              stroke="#0a6e5f"
+              stroke-width="1.5"
+              marker-end="url(#seqGreen)"
+            />
+            <text
+              x="480"
+              y="114"
+              font-family="Segoe UI, sans-serif"
+              font-size="10"
+              fill="#065f46"
+            >
+              FOR UPDATE lock + PBKDF2-SHA512 verify + insert PasswordChange
+              session
+            </text>
+            <line
+              x1="470"
+              y1="138"
+              x2="94"
+              y2="138"
+              stroke="#0a6e5f"
+              stroke-width="1.5"
+              stroke-dasharray="4 3"
+              marker-end="url(#seqGreen)"
+            />
+            <text
+              x="102"
+              y="133"
+              font-family="Consolas, monospace"
+              font-size="10"
+              fill="#065f46"
+            >
+              200 { next: "change_password" } + Set-Cookie __Host-locatarius
+            </text>
 
-  <!-- Step 4 -->
-  <line x1="270" y1="264" x2="466" y2="264" stroke="#1e3a8a" stroke-width="1.5" marker-end="url(#seqArrow)"/>
-  <text x="278" y="258" font-family="Consolas, monospace" font-size="10" fill="#1e3a8a">4. Resident login (tempPass) → restricted cookie</text>
-  <line x1="270" y1="290" x2="466" y2="290" stroke="#b91c1c" stroke-width="1.5" marker-end="url(#seqRed)"/>
-  <text x="278" y="284" font-family="Consolas, monospace" font-size="10" fill="#b91c1c">5. GET /api/residents → 403 FORBIDDEN</text>
-  <line x1="470" y1="298" x2="878" y2="298" stroke="#b91c1c" stroke-width="1.3" marker-end="url(#seqRed)"/>
-  <text x="692" y="292" font-family="Consolas, monospace" font-size="9.5" fill="#b91c1c">ACCESS_DENIED (resId)</text>
+            <!-- Step 2 -->
+            <line
+              x1="90"
+              y1="164"
+              x2="466"
+              y2="164"
+              stroke="#0f172a"
+              stroke-width="1.5"
+              marker-end="url(#seqArrow)"
+            />
+            <text
+              x="102"
+              y="158"
+              font-family="Consolas, monospace"
+              font-size="10"
+              fill="#0f172a"
+            >
+              2. POST /api/auth/change-password → rotates to Full session
+            </text>
+            <line
+              x1="470"
+              y1="176"
+              x2="878"
+              y2="176"
+              stroke="#b45309"
+              stroke-width="1.3"
+              marker-end="url(#seqArrow)"
+            />
+            <text
+              x="692"
+              y="170"
+              font-family="Consolas, monospace"
+              font-size="9.5"
+              fill="#92400e"
+            >
+              AUTH_PASSWORD_CHANGED (UUID)
+            </text>
 
-  <!-- Step 6 -->
-  <line x1="270" y1="326" x2="466" y2="326" stroke="#1e3a8a" stroke-width="1.5" marker-end="url(#seqArrow)"/>
-  <text x="278" y="320" font-family="Consolas, monospace" font-size="10" fill="#1e3a8a">6. Change password → Full session → POST /api/issues (201)</text>
+            <!-- Step 3 -->
+            <line
+              x1="90"
+              y1="205"
+              x2="466"
+              y2="205"
+              stroke="#0f172a"
+              stroke-width="1.5"
+              marker-end="url(#seqArrow)"
+            />
+            <text
+              x="102"
+              y="199"
+              font-family="Consolas, monospace"
+              font-size="10"
+              fill="#0f172a"
+            >
+              3. POST /api/residents (firstName, lastName, email, aptId,
+              tempPass)
+            </text>
+            <line
+              x1="470"
+              y1="222"
+              x2="676"
+              y2="222"
+              stroke="#0a6e5f"
+              stroke-width="1.5"
+              marker-end="url(#seqGreen)"
+            />
+            <text
+              x="480"
+              y="216"
+              font-family="Segoe UI, sans-serif"
+              font-size="10"
+              fill="#065f46"
+            >
+              Verify Building.AdminId + atomic insert User/Role/Credential → 201
+              Created
+            </text>
+            <line
+              x1="470"
+              y1="236"
+              x2="878"
+              y2="236"
+              stroke="#b45309"
+              stroke-width="1.3"
+              marker-end="url(#seqArrow)"
+            />
+            <text
+              x="692"
+              y="231"
+              font-family="Consolas, monospace"
+              font-size="9.5"
+              fill="#92400e"
+            >
+              RESIDENT_CREATED (adminId, resId)
+            </text>
 
-  <!-- Step 7 -->
-  <line x1="90" y1="356" x2="466" y2="356" stroke="#0f172a" stroke-width="1.5" marker-end="url(#seqArrow)"/>
-  <text x="102" y="350" font-family="Consolas, monospace" font-size="10" fill="#0f172a">7. PATCH /api/issues/{id} (Admin Kanban triage: status/priority)</text>
+            <!-- Step 4 -->
+            <line
+              x1="270"
+              y1="264"
+              x2="466"
+              y2="264"
+              stroke="#1e3a8a"
+              stroke-width="1.5"
+              marker-end="url(#seqArrow)"
+            />
+            <text
+              x="278"
+              y="258"
+              font-family="Consolas, monospace"
+              font-size="10"
+              fill="#1e3a8a"
+            >
+              4. Resident login (tempPass) → restricted cookie
+            </text>
+            <line
+              x1="270"
+              y1="290"
+              x2="466"
+              y2="290"
+              stroke="#b91c1c"
+              stroke-width="1.5"
+              marker-end="url(#seqRed)"
+            />
+            <text
+              x="278"
+              y="284"
+              font-family="Consolas, monospace"
+              font-size="10"
+              fill="#b91c1c"
+            >
+              5. GET /api/residents → 403 FORBIDDEN
+            </text>
+            <line
+              x1="470"
+              y1="298"
+              x2="878"
+              y2="298"
+              stroke="#b91c1c"
+              stroke-width="1.3"
+              marker-end="url(#seqRed)"
+            />
+            <text
+              x="692"
+              y="292"
+              font-family="Consolas, monospace"
+              font-size="9.5"
+              fill="#b91c1c"
+            >
+              ACCESS_DENIED (resId)
+            </text>
 
-  <!-- Step 8 -->
-  <rect x="20" y="372" width="940" height="82" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
-  <text x="32" y="388" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#991b1b">INSTANT SESSION REVOCATION ON DEACTIVATION</text>
-  <line x1="90" y1="406" x2="466" y2="406" stroke="#b91c1c" stroke-width="1.6" marker-end="url(#seqRed)"/>
-  <text x="102" y="400" font-family="Consolas, monospace" font-size="10" fill="#991b1b">8. DELETE /api/residents/{id} + X-CSRF-TOKEN</text>
-  <line x1="470" y1="418" x2="676" y2="418" stroke="#b91c1c" stroke-width="1.6" marker-end="url(#seqRed)"/>
-  <text x="480" y="413" font-family="Segoe UI, sans-serif" font-size="10" fill="#991b1b">TX: is_active=false + DELETE FROM sessions WHERE user_id=...</text>
-  <line x1="470" y1="426" x2="878" y2="426" stroke="#b91c1c" stroke-width="1.3" marker-end="url(#seqRed)"/>
-  <text x="692" y="422" font-family="Consolas, monospace" font-size="9.5" fill="#991b1b">RESIDENT_DEACTIVATED</text>
-  <line x1="270" y1="444" x2="466" y2="444" stroke="#b91c1c" stroke-width="1.6" marker-end="url(#seqRed)"/>
-  <text x="278" y="439" font-family="Consolas, monospace" font-size="10" fill="#991b1b">9. Resident replays existing cookie on GET /api/auth/me → 401 UNAUTHENTICATED</text>
-</svg>
-</div>
-  </section>
+            <!-- Step 6 -->
+            <line
+              x1="270"
+              y1="326"
+              x2="466"
+              y2="326"
+              stroke="#1e3a8a"
+              stroke-width="1.5"
+              marker-end="url(#seqArrow)"
+            />
+            <text
+              x="278"
+              y="320"
+              font-family="Consolas, monospace"
+              font-size="10"
+              fill="#1e3a8a"
+            >
+              6. Change password → Full session → POST /api/issues (201)
+            </text>
 
-  <section class="section">
-    <h2>4. UML State Machine — Session &amp; Account Lifecycle</h2>
-    <p>Visualizes how the backend prevents partial-auth bypasses, brute-force races, and stale-cookie reuse across every state transition.</p>
-    <div class="svg-wrap">
-<svg viewBox="0 0 980 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="UML State Machine Diagram for Session and Account Lifecycle">
-  <defs>
-    <marker id="stArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
-    </marker>
-    <marker id="stRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
-    </marker>
-  </defs>
-  <rect x="0" y="0" width="980" height="300" rx="10" fill="#ffffff"/>
-  <text x="20" y="26" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#0f172a">UML State Machine — Session &amp; Account Security Lifecycle</text>
+            <!-- Step 7 -->
+            <line
+              x1="90"
+              y1="356"
+              x2="466"
+              y2="356"
+              stroke="#0f172a"
+              stroke-width="1.5"
+              marker-end="url(#seqArrow)"
+            />
+            <text
+              x="102"
+              y="350"
+              font-family="Consolas, monospace"
+              font-size="10"
+              fill="#0f172a"
+            >
+              7. PATCH /api/issues/{id} (Admin Kanban triage: status/priority)
+            </text>
 
-  <!-- Start dot -->
-  <circle cx="42" cy="120" r="9" fill="#0f172a"/>
-  <line x1="51" y1="120" x2="88" y2="120" stroke="#0f172a" stroke-width="1.8" marker-end="url(#stArrow)"/>
+            <!-- Step 8 -->
+            <rect
+              x="20"
+              y="372"
+              width="940"
+              height="82"
+              rx="8"
+              fill="#fef2f2"
+              stroke="#fca5a5"
+              stroke-width="1.2"
+            />
+            <text
+              x="32"
+              y="388"
+              font-family="Segoe UI, sans-serif"
+              font-size="10.5"
+              font-weight="700"
+              fill="#991b1b"
+            >
+              INSTANT SESSION REVOCATION ON DEACTIVATION
+            </text>
+            <line
+              x1="90"
+              y1="406"
+              x2="466"
+              y2="406"
+              stroke="#b91c1c"
+              stroke-width="1.6"
+              marker-end="url(#seqRed)"
+            />
+            <text
+              x="102"
+              y="400"
+              font-family="Consolas, monospace"
+              font-size="10"
+              fill="#991b1b"
+            >
+              8. DELETE /api/residents/{id} + X-CSRF-TOKEN
+            </text>
+            <line
+              x1="470"
+              y1="418"
+              x2="676"
+              y2="418"
+              stroke="#b91c1c"
+              stroke-width="1.6"
+              marker-end="url(#seqRed)"
+            />
+            <text
+              x="480"
+              y="413"
+              font-family="Segoe UI, sans-serif"
+              font-size="10"
+              fill="#991b1b"
+            >
+              TX: is_active=false + DELETE FROM sessions WHERE user_id=...
+            </text>
+            <line
+              x1="470"
+              y1="426"
+              x2="878"
+              y2="426"
+              stroke="#b91c1c"
+              stroke-width="1.3"
+              marker-end="url(#seqRed)"
+            />
+            <text
+              x="692"
+              y="422"
+              font-family="Consolas, monospace"
+              font-size="9.5"
+              fill="#991b1b"
+            >
+              RESIDENT_DEACTIVATED
+            </text>
+            <line
+              x1="270"
+              y1="444"
+              x2="466"
+              y2="444"
+              stroke="#b91c1c"
+              stroke-width="1.6"
+              marker-end="url(#seqRed)"
+            />
+            <text
+              x="278"
+              y="439"
+              font-family="Consolas, monospace"
+              font-size="10"
+              fill="#991b1b"
+            >
+              9. Resident replays existing cookie on GET /api/auth/me → 401
+              UNAUTHENTICATED
+            </text>
+          </svg>
+        </div>
+      </section>
 
-  <!-- State: Unauthenticated -->
-  <rect x="90" y="88" width="150" height="64" rx="12" fill="#f1f5f9" stroke="#475569" stroke-width="1.8"/>
-  <text x="165" y="114" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Unauthenticated</text>
-  <text x="165" y="134" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#475569">Only /login &amp; /csrf allowed</text>
+      <section class="section">
+        <h2>4. UML State Machine — Session &amp; Account Lifecycle</h2>
+        <p>
+          Visualizes how the backend prevents partial-auth bypasses, brute-force
+          races, and stale-cookie reuse across every state transition.
+        </p>
+        <div class="svg-wrap">
+          <svg
+            viewBox="0 0 980 300"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="UML State Machine Diagram for Session and Account Lifecycle"
+          >
+            <defs>
+              <marker
+                id="stArrow"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto"
+              >
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a" />
+              </marker>
+              <marker
+                id="stRed"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto"
+              >
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c" />
+              </marker>
+            </defs>
+            <rect x="0" y="0" width="980" height="300" rx="10" fill="#ffffff" />
+            <text
+              x="20"
+              y="26"
+              font-family="Segoe UI, sans-serif"
+              font-size="14"
+              font-weight="700"
+              fill="#0f172a"
+            >
+              UML State Machine — Session &amp; Account Security Lifecycle
+            </text>
 
-  <!-- State: LockedOut -->
-  <rect x="90" y="212" width="150" height="62" rx="12" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.8"/>
-  <text x="165" y="237" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#991b1b">Account Locked</text>
-  <text x="165" y="256" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#7f1d1d">LockedUntil = now + 15m</text>
+            <!-- Start dot -->
+            <circle cx="42" cy="120" r="9" fill="#0f172a" />
+            <line
+              x1="51"
+              y1="120"
+              x2="88"
+              y2="120"
+              stroke="#0f172a"
+              stroke-width="1.8"
+              marker-end="url(#stArrow)"
+            />
 
-  <!-- Unauth <-> Locked -->
-  <path d="M 140 152 L 140 210" fill="none" stroke="#b91c1c" stroke-width="1.6" marker-end="url(#stRed)"/>
-  <text x="72" y="185" font-family="Segoe UI, sans-serif" font-size="9.5" fill="#991b1b">5 failed logins</text>
-  <path d="M 190 212 L 190 154" fill="none" stroke="#0f172a" stroke-width="1.5" marker-end="url(#stArrow)"/>
-  <text x="196" y="185" font-family="Segoe UI, sans-serif" font-size="9.5" fill="#334155">15m elapsed</text>
+            <!-- State: Unauthenticated -->
+            <rect
+              x="90"
+              y="88"
+              width="150"
+              height="64"
+              rx="12"
+              fill="#f1f5f9"
+              stroke="#475569"
+              stroke-width="1.8"
+            />
+            <text
+              x="165"
+              y="114"
+              text-anchor="middle"
+              font-family="Segoe UI, sans-serif"
+              font-size="12.5"
+              font-weight="700"
+              fill="#0f172a"
+            >
+              Unauthenticated
+            </text>
+            <text
+              x="165"
+              y="134"
+              text-anchor="middle"
+              font-family="Segoe UI, sans-serif"
+              font-size="10"
+              fill="#475569"
+            >
+              Only /login &amp; /csrf allowed
+            </text>
 
-  <!-- State: PasswordChange -->
-  <rect x="340" y="54" width="215" height="72" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
-  <text x="447" y="78" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#92400e">SessionType.PasswordChange</text>
-  <text x="447" y="96" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#78350f">Max 5 min · Only /me, /logout,</text>
-  <text x="447" y="111" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#78350f">/change-password (business = 403)</text>
+            <!-- State: LockedOut -->
+            <rect
+              x="90"
+              y="212"
+              width="150"
+              height="62"
+              rx="12"
+              fill="#fef2f2"
+              stroke="#b91c1c"
+              stroke-width="1.8"
+            />
+            <text
+              x="165"
+              y="237"
+              text-anchor="middle"
+              font-family="Segoe UI, sans-serif"
+              font-size="12.5"
+              font-weight="700"
+              fill="#991b1b"
+            >
+              Account Locked
+            </text>
+            <text
+              x="165"
+              y="256"
+              text-anchor="middle"
+              font-family="Segoe UI, sans-serif"
+              font-size="10"
+              fill="#7f1d1d"
+            >
+              LockedUntil = now + 15m
+            </text>
 
-  <!-- State: Full Session -->
-  <rect x="340" y="186" width="215" height="78" rx="12" fill="#ecfdf5" stroke="#0a6e5f" stroke-width="2"/>
-  <text x="447" y="210" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#065f46">SessionType.Full</text>
-  <text x="447" y="228" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#065f46">30m sliding idle / 8h absolute</text>
-  <text x="447" y="244" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#065f46">Scoped Admin / Resident API access</text>
+            <!-- Unauth <-> Locked -->
+            <path
+              d="M 140 152 L 140 210"
+              fill="none"
+              stroke="#b91c1c"
+              stroke-width="1.6"
+              marker-end="url(#stRed)"
+            />
+            <text
+              x="72"
+              y="185"
+              font-family="Segoe UI, sans-serif"
+              font-size="9.5"
+              fill="#991b1b"
+            >
+              5 failed logins
+            </text>
+            <path
+              d="M 190 212 L 190 154"
+              fill="none"
+              stroke="#0f172a"
+              stroke-width="1.5"
+              marker-end="url(#stArrow)"
+            />
+            <text
+              x="196"
+              y="185"
+              font-family="Segoe UI, sans-serif"
+              font-size="9.5"
+              fill="#334155"
+            >
+              15m elapsed
+            </text>
 
-  <!-- State: Revoked / Terminated -->
-  <rect x="695" y="118" width="245" height="82" rx="12" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.8"/>
-  <text x="817" y="143" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#991b1b">Revoked / Expired / Inactive</text>
-  <text x="817" y="162" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#7f1d1d">Session deleted or expired; IsActive=false</text>
-  <text x="817" y="178" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#7f1d1d">Cookie replay → 401 UNAUTHENTICATED</text>
+            <!-- State: PasswordChange -->
+            <rect
+              x="340"
+              y="54"
+              width="215"
+              height="72"
+              rx="12"
+              fill="#fffbeb"
+              stroke="#d97706"
+              stroke-width="1.8"
+            />
+            <text
+              x="447"
+              y="78"
+              text-anchor="middle"
+              font-family="Segoe UI, sans-serif"
+              font-size="12.5"
+              font-weight="700"
+              fill="#92400e"
+            >
+              SessionType.PasswordChange
+            </text>
+            <text
+              x="447"
+              y="96"
+              text-anchor="middle"
+              font-family="Segoe UI, sans-serif"
+              font-size="10"
+              fill="#78350f"
+            >
+              Max 5 min · Only /me, /logout,
+            </text>
+            <text
+              x="447"
+              y="111"
+              text-anchor="middle"
+              font-family="Segoe UI, sans-serif"
+              font-size="10"
+              fill="#78350f"
+            >
+              /change-password (business = 403)
+            </text>
 
-  <!-- Transitions -->
-  <path d="M 240 105 L 338 90" fill="none" stroke="#0f172a" stroke-width="1.6" marker-end="url(#stArrow)"/>
-  <text x="288" y="83" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" fill="#0f172a">Valid login</text>
-  <text x="288" y="95" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#92400e">[MustChange=true]</text>
+            <!-- State: Full Session -->
+            <rect
+              x="340"
+              y="186"
+              width="215"
+              height="78"
+              rx="12"
+              fill="#ecfdf5"
+              stroke="#0a6e5f"
+              stroke-width="2"
+            />
+            <text
+              x="447"
+              y="210"
+              text-anchor="middle"
+              font-family="Segoe UI, sans-serif"
+              font-size="12.5"
+              font-weight="700"
+              fill="#065f46"
+            >
+              SessionType.Full
+            </text>
+            <text
+              x="447"
+              y="228"
+              text-anchor="middle"
+              font-family="Segoe UI, sans-serif"
+              font-size="10"
+              fill="#065f46"
+            >
+              30m sliding idle / 8h absolute
+            </text>
+            <text
+              x="447"
+              y="244"
+              text-anchor="middle"
+              font-family="Segoe UI, sans-serif"
+              font-size="10"
+              fill="#065f46"
+            >
+              Scoped Admin / Resident API access
+            </text>
 
-  <path d="M 240 135 L 338 212" fill="none" stroke="#0f172a" stroke-width="1.6" marker-end="url(#stArrow)"/>
-  <text x="292" y="198" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#065f46">[MustChange=false]</text>
+            <!-- State: Revoked / Terminated -->
+            <rect
+              x="695"
+              y="118"
+              width="245"
+              height="82"
+              rx="12"
+              fill="#fef2f2"
+              stroke="#b91c1c"
+              stroke-width="1.8"
+            />
+            <text
+              x="817"
+              y="143"
+              text-anchor="middle"
+              font-family="Segoe UI, sans-serif"
+              font-size="12.5"
+              font-weight="700"
+              fill="#991b1b"
+            >
+              Revoked / Expired / Inactive
+            </text>
+            <text
+              x="817"
+              y="162"
+              text-anchor="middle"
+              font-family="Segoe UI, sans-serif"
+              font-size="10"
+              fill="#7f1d1d"
+            >
+              Session deleted or expired; IsActive=false
+            </text>
+            <text
+              x="817"
+              y="178"
+              text-anchor="middle"
+              font-family="Segoe UI, sans-serif"
+              font-size="10"
+              fill="#7f1d1d"
+            >
+              Cookie replay → 401 UNAUTHENTICATED
+            </text>
 
-  <line x1="447" y1="126" x2="447" y2="184" stroke="#0a6e5f" stroke-width="1.8" marker-end="url(#stArrow)"/>
-  <text x="454" y="154" font-family="Segoe UI, sans-serif" font-size="9.5" font-weight="700" fill="#065f46">POST /change-password</text>
-  <text x="454" y="167" font-family="Segoe UI, sans-serif" font-size="9" fill="#475569">(rotates token, kills old sessions)</text>
+            <!-- Transitions -->
+            <path
+              d="M 240 105 L 338 90"
+              fill="none"
+              stroke="#0f172a"
+              stroke-width="1.6"
+              marker-end="url(#stArrow)"
+            />
+            <text
+              x="288"
+              y="83"
+              text-anchor="middle"
+              font-family="Segoe UI, sans-serif"
+              font-size="9.5"
+              fill="#0f172a"
+            >
+              Valid login
+            </text>
+            <text
+              x="288"
+              y="95"
+              text-anchor="middle"
+              font-family="Consolas, monospace"
+              font-size="9"
+              fill="#92400e"
+            >
+              [MustChange=true]
+            </text>
 
-  <path d="M 555 90 L 693 142" fill="none" stroke="#b91c1c" stroke-width="1.5" marker-end="url(#stRed)"/>
-  <text x="630" y="103" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" fill="#991b1b">5m expiry / logout</text>
+            <path
+              d="M 240 135 L 338 212"
+              fill="none"
+              stroke="#0f172a"
+              stroke-width="1.6"
+              marker-end="url(#stArrow)"
+            />
+            <text
+              x="292"
+              y="198"
+              text-anchor="middle"
+              font-family="Consolas, monospace"
+              font-size="9"
+              fill="#065f46"
+            >
+              [MustChange=false]
+            </text>
 
-  <path d="M 555 225 L 693 178" fill="none" stroke="#b91c1c" stroke-width="1.6" marker-end="url(#stRed)"/>
-  <text x="632" y="220" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" fill="#991b1b">logout / 30m idle / 8h max</text>
-  <text x="632" y="233" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" font-weight="700" fill="#991b1b">/ DELETE resident</text>
-</svg>
-</div>
-  </section>
+            <line
+              x1="447"
+              y1="126"
+              x2="447"
+              y2="184"
+              stroke="#0a6e5f"
+              stroke-width="1.8"
+              marker-end="url(#stArrow)"
+            />
+            <text
+              x="454"
+              y="154"
+              font-family="Segoe UI, sans-serif"
+              font-size="9.5"
+              font-weight="700"
+              fill="#065f46"
+            >
+              POST /change-password
+            </text>
+            <text
+              x="454"
+              y="167"
+              font-family="Segoe UI, sans-serif"
+              font-size="9"
+              fill="#475569"
+            >
+              (rotates token, kills old sessions)
+            </text>
 
-  <section class="section">
-    <h2>5. UML Component &amp; Design Patterns Interaction Map</h2>
-    <p>Every design pattern shown here exists verbatim in the repository and solves a concrete maintainability or security problem.</p>
-    <div class="svg-wrap">
-<svg viewBox="0 0 980 370" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="UML Component and Design Patterns Architecture Diagram">
-  <defs>
-    <marker id="pArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
-    </marker>
-  </defs>
-  <rect x="0" y="0" width="980" height="370" rx="10" fill="#ffffff"/>
-  <text x="20" y="26" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#0f172a">UML Component &amp; Design Patterns Interaction Map</text>
+            <path
+              d="M 555 90 L 693 142"
+              fill="none"
+              stroke="#b91c1c"
+              stroke-width="1.5"
+              marker-end="url(#stRed)"
+            />
+            <text
+              x="630"
+              y="103"
+              text-anchor="middle"
+              font-family="Segoe UI, sans-serif"
+              font-size="9.5"
+              fill="#991b1b"
+            >
+              5m expiry / logout
+            </text>
 
-  <!-- Frontend Column -->
-  <rect x="20" y="45" width="300" height="305" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5"/>
-  <text x="34" y="67" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#0369a1">FRONTEND (React 19 + TypeScript)</text>
+            <path
+              d="M 555 225 L 693 178"
+              fill="none"
+              stroke="#b91c1c"
+              stroke-width="1.6"
+              marker-end="url(#stRed)"
+            />
+            <text
+              x="632"
+              y="220"
+              text-anchor="middle"
+              font-family="Segoe UI, sans-serif"
+              font-size="9.5"
+              fill="#991b1b"
+            >
+              logout / 30m idle / 8h max
+            </text>
+            <text
+              x="632"
+              y="233"
+              text-anchor="middle"
+              font-family="Segoe UI, sans-serif"
+              font-size="9.5"
+              font-weight="700"
+              fill="#991b1b"
+            >
+              / DELETE resident
+            </text>
+          </svg>
+        </div>
+      </section>
 
-  <rect x="34" y="80" width="272" height="62" rx="7" fill="#ffffff" stroke="#0284c7"/>
-  <text x="44" y="98" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#0f172a">State Machines &amp; Command UI</text>
-  <text x="44" y="114" font-family="Segoe UI, sans-serif" font-size="10" fill="#334155">• App.tsx (IdentityState) &amp; useAsyncResource</text>
-  <text x="44" y="129" font-family="Segoe UI, sans-serif" font-size="10" fill="#334155">• IssueTriage (Command + Rollback) · Dialogs</text>
+      <section class="section">
+        <h2>5. UML Component &amp; Design Patterns Interaction Map</h2>
+        <p>
+          Every design pattern shown here exists verbatim in the repository and
+          solves a concrete maintainability or security problem.
+        </p>
+        <div class="svg-wrap">
+          <svg
+            viewBox="0 0 980 370"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="UML Component and Design Patterns Architecture Diagram"
+          >
+            <defs>
+              <marker
+                id="pArrow"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto"
+              >
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a" />
+              </marker>
+            </defs>
+            <rect x="0" y="0" width="980" height="370" rx="10" fill="#ffffff" />
+            <text
+              x="20"
+              y="26"
+              font-family="Segoe UI, sans-serif"
+              font-size="14"
+              font-weight="700"
+              fill="#0f172a"
+            >
+              UML Component &amp; Design Patterns Interaction Map
+            </text>
 
-  <rect x="34" y="158" width="272" height="66" rx="7" fill="#ffffff" stroke="#0284c7"/>
-  <text x="44" y="176" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#0f172a">Domain Facades &amp; Adapters</text>
-  <text x="44" y="192" font-family="Segoe UI, sans-serif" font-size="10" fill="#334155">• auth.ts (isSessionUser) · issues.ts (isIssue)</text>
-  <text x="44" y="207" font-family="Segoe UI, sans-serif" font-size="10" fill="#334155">• api/residents.ts (toResident + requireArray)</text>
+            <!-- Frontend Column -->
+            <rect
+              x="20"
+              y="45"
+              width="300"
+              height="305"
+              rx="10"
+              fill="#f0f9ff"
+              stroke="#0284c7"
+              stroke-width="1.5"
+            />
+            <text
+              x="34"
+              y="67"
+              font-family="Segoe UI, sans-serif"
+              font-size="11.5"
+              font-weight="700"
+              fill="#0369a1"
+            >
+              FRONTEND (React 19 + TypeScript)
+            </text>
 
-  <rect x="34" y="240" width="272" height="94" rx="7" fill="#ecfdf5" stroke="#0a6e5f" stroke-width="1.6"/>
-  <text x="44" y="258" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#065f46">Shared HTTP Facade — api/client.ts</text>
-  <text x="44" y="275" font-family="Segoe UI, sans-serif" font-size="10" fill="#065f46">• Always credentials: "same-origin"</text>
-  <text x="44" y="290" font-family="Segoe UI, sans-serif" font-size="10" fill="#065f46">• In-memory X-CSRF-TOKEN + 1× 403 retry</text>
-  <text x="44" y="305" font-family="Segoe UI, sans-serif" font-size="10" fill="#065f46">• Decodes errors → typed ApiError</text>
-  <text x="44" y="320" font-family="Segoe UI, sans-serif" font-size="10" fill="#065f46">• Zero localStorage / sessionStorage</text>
+            <rect
+              x="34"
+              y="80"
+              width="272"
+              height="62"
+              rx="7"
+              fill="#ffffff"
+              stroke="#0284c7"
+            />
+            <text
+              x="44"
+              y="98"
+              font-family="Segoe UI, sans-serif"
+              font-size="11"
+              font-weight="700"
+              fill="#0f172a"
+            >
+              State Machines &amp; Command UI
+            </text>
+            <text
+              x="44"
+              y="114"
+              font-family="Segoe UI, sans-serif"
+              font-size="10"
+              fill="#334155"
+            >
+              • App.tsx (IdentityState) &amp; useAsyncResource
+            </text>
+            <text
+              x="44"
+              y="129"
+              font-family="Segoe UI, sans-serif"
+              font-size="10"
+              fill="#334155"
+            >
+              • IssueTriage (Command + Rollback) · Dialogs
+            </text>
 
-  <!-- API Layer -->
-  <rect x="355" y="45" width="280" height="305" rx="10" fill="#ecfdf5" stroke="#0a6e5f" stroke-width="1.5"/>
-  <text x="369" y="67" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#065f46">BACKEND API (Locatarius.Api)</text>
+            <rect
+              x="34"
+              y="158"
+              width="272"
+              height="66"
+              rx="7"
+              fill="#ffffff"
+              stroke="#0284c7"
+            />
+            <text
+              x="44"
+              y="176"
+              font-family="Segoe UI, sans-serif"
+              font-size="11"
+              font-weight="700"
+              fill="#0f172a"
+            >
+              Domain Facades &amp; Adapters
+            </text>
+            <text
+              x="44"
+              y="192"
+              font-family="Segoe UI, sans-serif"
+              font-size="10"
+              fill="#334155"
+            >
+              • auth.ts (isSessionUser) · issues.ts (isIssue)
+            </text>
+            <text
+              x="44"
+              y="207"
+              font-family="Segoe UI, sans-serif"
+              font-size="10"
+              fill="#334155"
+            >
+              • api/residents.ts (toResident + requireArray)
+            </text>
 
-  <rect x="369" y="80" width="252" height="66" rx="7" fill="#ffffff" stroke="#0a6e5f"/>
-  <text x="379" y="98" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#0f172a">Chain of Responsibility (Program.cs)</text>
-  <text x="379" y="114" font-family="Segoe UI, sans-serif" font-size="10" fill="#334155">ForwardedHeaders → Safe 500 Shield</text>
-  <text x="379" y="129" font-family="Segoe UI, sans-serif" font-size="10" fill="#334155">→ RateLimiter (10/min) → Antiforgery</text>
+            <rect
+              x="34"
+              y="240"
+              width="272"
+              height="94"
+              rx="7"
+              fill="#ecfdf5"
+              stroke="#0a6e5f"
+              stroke-width="1.6"
+            />
+            <text
+              x="44"
+              y="258"
+              font-family="Segoe UI, sans-serif"
+              font-size="11"
+              font-weight="700"
+              fill="#065f46"
+            >
+              Shared HTTP Facade — api/client.ts
+            </text>
+            <text
+              x="44"
+              y="275"
+              font-family="Segoe UI, sans-serif"
+              font-size="10"
+              fill="#065f46"
+            >
+              • Always credentials: "same-origin"
+            </text>
+            <text
+              x="44"
+              y="290"
+              font-family="Segoe UI, sans-serif"
+              font-size="10"
+              fill="#065f46"
+            >
+              • In-memory X-CSRF-TOKEN + 1× 403 retry
+            </text>
+            <text
+              x="44"
+              y="305"
+              font-family="Segoe UI, sans-serif"
+              font-size="10"
+              fill="#065f46"
+            >
+              • Decodes errors → typed ApiError
+            </text>
+            <text
+              x="44"
+              y="320"
+              font-family="Segoe UI, sans-serif"
+              font-size="10"
+              fill="#065f46"
+            >
+              • Zero localStorage / sessionStorage
+            </text>
 
-  <rect x="369" y="162" width="252" height="82" rx="7" fill="#ffffff" stroke="#0a6e5f"/>
-  <text x="379" y="180" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#0f172a">Controllers &amp; Strict Validators</text>
-  <text x="379" y="196" font-family="Segoe UI, sans-serif" font-size="10" fill="#334155">Auth · Residents · Apartments · Issues</text>
-  <text x="379" y="211" font-family="Segoe UI, sans-serif" font-size="10" fill="#334155">• 16 KiB streaming cap + JSON allowlist</text>
-  <text x="379" y="226" font-family="Segoe UI, sans-serif" font-size="10" fill="#334155">• Rejects role/password mass assignment</text>
+            <!-- API Layer -->
+            <rect
+              x="355"
+              y="45"
+              width="280"
+              height="305"
+              rx="10"
+              fill="#ecfdf5"
+              stroke="#0a6e5f"
+              stroke-width="1.5"
+            />
+            <text
+              x="369"
+              y="67"
+              font-family="Segoe UI, sans-serif"
+              font-size="11.5"
+              font-weight="700"
+              fill="#065f46"
+            >
+              BACKEND API (Locatarius.Api)
+            </text>
 
-  <rect x="369" y="260" width="252" height="74" rx="7" fill="#fffbeb" stroke="#d97706"/>
-  <text x="379" y="278" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#92400e">Static Factories</text>
-  <text x="379" y="294" font-family="Segoe UI, sans-serif" font-size="10" fill="#78350f">• ApiErrors (uniform safe error JSON)</text>
-  <text x="379" y="309" font-family="Segoe UI, sans-serif" font-size="10" fill="#78350f">• SessionCookieOptions (__Host- flags)</text>
+            <rect
+              x="369"
+              y="80"
+              width="252"
+              height="66"
+              rx="7"
+              fill="#ffffff"
+              stroke="#0a6e5f"
+            />
+            <text
+              x="379"
+              y="98"
+              font-family="Segoe UI, sans-serif"
+              font-size="11"
+              font-weight="700"
+              fill="#0f172a"
+            >
+              Chain of Responsibility (Program.cs)
+            </text>
+            <text
+              x="379"
+              y="114"
+              font-family="Segoe UI, sans-serif"
+              font-size="10"
+              fill="#334155"
+            >
+              ForwardedHeaders → Safe 500 Shield
+            </text>
+            <text
+              x="379"
+              y="129"
+              font-family="Segoe UI, sans-serif"
+              font-size="10"
+              fill="#334155"
+            >
+              → RateLimiter (10/min) → Antiforgery
+            </text>
 
-  <!-- Infrastructure & Domain -->
-  <rect x="670" y="45" width="290" height="305" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
-  <text x="684" y="67" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#334155">INFRASTRUCTURE &amp; DOMAIN</text>
+            <rect
+              x="369"
+              y="162"
+              width="252"
+              height="82"
+              rx="7"
+              fill="#ffffff"
+              stroke="#0a6e5f"
+            />
+            <text
+              x="379"
+              y="180"
+              font-family="Segoe UI, sans-serif"
+              font-size="11"
+              font-weight="700"
+              fill="#0f172a"
+            >
+              Controllers &amp; Strict Validators
+            </text>
+            <text
+              x="379"
+              y="196"
+              font-family="Segoe UI, sans-serif"
+              font-size="10"
+              fill="#334155"
+            >
+              Auth · Residents · Apartments · Issues
+            </text>
+            <text
+              x="379"
+              y="211"
+              font-family="Segoe UI, sans-serif"
+              font-size="10"
+              fill="#334155"
+            >
+              • 16 KiB streaming cap + JSON allowlist
+            </text>
+            <text
+              x="379"
+              y="226"
+              font-family="Segoe UI, sans-serif"
+              font-size="10"
+              fill="#334155"
+            >
+              • Rejects role/password mass assignment
+            </text>
 
-  <rect x="684" y="80" width="262" height="84" rx="7" fill="#ffffff" stroke="#475569"/>
-  <text x="694" y="98" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#0f172a">Guard &amp; Domain Services (DI)</text>
-  <text x="694" y="114" font-family="Segoe UI, sans-serif" font-size="10" fill="#334155">• SessionAuthorizationService (RBAC/state)</text>
-  <text x="694" y="129" font-family="Segoe UI, sans-serif" font-size="10" fill="#334155">• AuthenticationService (FOR UPDATE)</text>
-  <text x="694" y="144" font-family="Segoe UI, sans-serif" font-size="10" fill="#334155">• ResidentAdministration &amp; IssueService</text>
+            <rect
+              x="369"
+              y="260"
+              width="252"
+              height="74"
+              rx="7"
+              fill="#fffbeb"
+              stroke="#d97706"
+            />
+            <text
+              x="379"
+              y="278"
+              font-family="Segoe UI, sans-serif"
+              font-size="11"
+              font-weight="700"
+              fill="#92400e"
+            >
+              Static Factories
+            </text>
+            <text
+              x="379"
+              y="294"
+              font-family="Segoe UI, sans-serif"
+              font-size="10"
+              fill="#78350f"
+            >
+              • ApiErrors (uniform safe error JSON)
+            </text>
+            <text
+              x="379"
+              y="309"
+              font-family="Segoe UI, sans-serif"
+              font-size="10"
+              fill="#78350f"
+            >
+              • SessionCookieOptions (__Host- flags)
+            </text>
 
-  <rect x="684" y="178" width="262" height="76" rx="7" fill="#ffffff" stroke="#475569"/>
-  <text x="694" y="196" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#0f172a">Crypto &amp; Null Object Audit</text>
-  <text x="694" y="212" font-family="Segoe UI, sans-serif" font-size="10" fill="#334155">• PasswordHasher (SHA-512 220k + rehash)</text>
-  <text x="694" y="227" font-family="Segoe UI, sans-serif" font-size="10" fill="#334155">• SecurityAuditLogger + .Null (UUID-only)</text>
-  <text x="694" y="242" font-family="Segoe UI, sans-serif" font-size="10" fill="#334155">• SessionTokenGenerator (SHA-256)</text>
+            <!-- Infrastructure & Domain -->
+            <rect
+              x="670"
+              y="45"
+              width="290"
+              height="305"
+              rx="10"
+              fill="#f8fafc"
+              stroke="#475569"
+              stroke-width="1.5"
+            />
+            <text
+              x="684"
+              y="67"
+              font-family="Segoe UI, sans-serif"
+              font-size="11.5"
+              font-weight="700"
+              fill="#334155"
+            >
+              INFRASTRUCTURE &amp; DOMAIN
+            </text>
 
-  <rect x="684" y="268" width="262" height="66" rx="7" fill="#eef2ff" stroke="#4338ca"/>
-  <text x="694" y="286" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#312e81">EF Core Unit of Work &amp; Seeders</text>
-  <text x="694" y="302" font-family="Segoe UI, sans-serif" font-size="10" fill="#3730a3">• LocatariusDbContext + 11 Entity Configs</text>
-  <text x="694" y="317" font-family="Segoe UI, sans-serif" font-size="10" fill="#3730a3">• DatabaseSeeder / DemoDataSeeder</text>
+            <rect
+              x="684"
+              y="80"
+              width="262"
+              height="84"
+              rx="7"
+              fill="#ffffff"
+              stroke="#475569"
+            />
+            <text
+              x="694"
+              y="98"
+              font-family="Segoe UI, sans-serif"
+              font-size="11"
+              font-weight="700"
+              fill="#0f172a"
+            >
+              Guard &amp; Domain Services (DI)
+            </text>
+            <text
+              x="694"
+              y="114"
+              font-family="Segoe UI, sans-serif"
+              font-size="10"
+              fill="#334155"
+            >
+              • SessionAuthorizationService (RBAC/state)
+            </text>
+            <text
+              x="694"
+              y="129"
+              font-family="Segoe UI, sans-serif"
+              font-size="10"
+              fill="#334155"
+            >
+              • AuthenticationService (FOR UPDATE)
+            </text>
+            <text
+              x="694"
+              y="144"
+              font-family="Segoe UI, sans-serif"
+              font-size="10"
+              fill="#334155"
+            >
+              • ResidentAdministration &amp; IssueService
+            </text>
 
-  <!-- Connecting arrows -->
-  <line x1="170" y1="142" x2="170" y2="156" stroke="#0f172a" stroke-width="1.4" marker-end="url(#pArrow)"/>
-  <line x1="170" y1="224" x2="170" y2="238" stroke="#0f172a" stroke-width="1.4" marker-end="url(#pArrow)"/>
-  <line x1="306" y1="285" x2="367" y2="202" stroke="#0a6e5f" stroke-width="1.8" marker-end="url(#pArrow)"/>
-  <line x1="495" y1="146" x2="495" y2="160" stroke="#0f172a" stroke-width="1.4" marker-end="url(#pArrow)"/>
-  <line x1="495" y1="244" x2="495" y2="258" stroke="#0f172a" stroke-width="1.4" marker-end="url(#pArrow)"/>
-  <line x1="621" y1="200" x2="682" y2="122" stroke="#0f172a" stroke-width="1.8" marker-end="url(#pArrow)"/>
-  <line x1="815" y1="164" x2="815" y2="176" stroke="#0f172a" stroke-width="1.4" marker-end="url(#pArrow)"/>
-  <line x1="815" y1="254" x2="815" y2="266" stroke="#0f172a" stroke-width="1.4" marker-end="url(#pArrow)"/>
-</svg>
-</div>
-    <table>
-      <thead>
-        <tr>
-          <th>Design Pattern</th>
-          <th>Where in Code</th>
-          <th>Owner(s)</th>
-          <th>Problem Solved</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>Facade</strong></td>
-          <td><a href="https://github.com/yoda-dinmd/Locatarius/blob/main/frontend/src/api/client.ts" target="_blank" rel="noopener"><code>api/client.ts</code></a>, <code>auth.ts</code>, <code>issues.ts</code>, <code>residents.ts</code></td>
-          <td>Gabriela, Daniel, Loredana</td>
-          <td>Hides HttpOnly cookies, in-memory CSRF token caching/retry, JSON encoding, and <code>ApiError</code> decoding from all UI components.</td>
-        </tr>
-        <tr>
-          <td><strong>Command + Rollback</strong></td>
-          <td><a href="https://github.com/yoda-dinmd/Locatarius/blob/main/frontend/src/features/issue-triage/IssueTriage.tsx#L19-L30" target="_blank" rel="noopener"><code>IssueTriage.tsx</code></a></td>
-          <td>Daniel</td>
-          <td>Turns drag-and-drop &amp; modal edits into uniform <code>IssueCommand</code> objects with optimistic UI apply, per-issue locking, and snapshot rollback on failure.</td>
-        </tr>
-        <tr>
-          <td><strong>State Machine</strong></td>
-          <td><a href="https://github.com/yoda-dinmd/Locatarius/blob/main/backend/src/Locatarius.Infrastructure/Auth/SessionAuthorizationService.cs" target="_blank" rel="noopener"><code>SessionAuthorizationService.cs</code></a>, <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/frontend/src/hooks/useAsyncResource.ts" target="_blank" rel="noopener"><code>useAsyncResource.ts</code></a>, <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/frontend/src/App.tsx#L16-L19" target="_blank" rel="noopener"><code>App.tsx</code></a></td>
-          <td>Loredana, Gabriel, Gabriela, Daniel</td>
-          <td>Enforces <code>PasswordChange → Full → Revoked</code> server session states and compile-time exhaustive frontend UI states (<code>loading | error | ready</code>).</td>
-        </tr>
-        <tr>
-          <td><strong>Adapter / Type Guard</strong></td>
-          <td><a href="https://github.com/yoda-dinmd/Locatarius/blob/main/frontend/src/auth/issues.ts#L28-L86" target="_blank" rel="noopener"><code>issues.ts</code></a>, <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/frontend/src/auth/auth.ts#L26-L39" target="_blank" rel="noopener"><code>auth.ts</code></a>, <code>residents.ts</code></td>
-          <td>Daniel, Gabriela, Loredana</td>
-          <td>Validates external JSON shapes at the API boundary and converts DTOs into UI-safe models before React renders them.</td>
-        </tr>
-        <tr>
-          <td><strong>Null Object</strong></td>
-          <td><a href="https://github.com/yoda-dinmd/Locatarius/blob/main/backend/src/Locatarius.Infrastructure/Auth/SecurityAuditLogger.cs#L36-L37" target="_blank" rel="noopener"><code>SecurityAuditLogger.Null</code></a></td>
-          <td>Victor</td>
-          <td>Provides a zero-branch no-op logger fallback so auth/resident services never need null checks and tests stay clean.</td>
-        </tr>
-        <tr>
-          <td><strong>Static Factory Method</strong></td>
-          <td><a href="https://github.com/yoda-dinmd/Locatarius/blob/main/backend/src/Locatarius.Api/json/ApiErrors.cs" target="_blank" rel="noopener"><code>ApiErrors.cs</code></a>, <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/backend/src/Locatarius.Api/Auth/SessionCookieOptions.cs" target="_blank" rel="noopener"><code>SessionCookieOptions.cs</code></a></td>
-          <td>Gabriel</td>
-          <td>Guarantees uniform safe error envelopes (zero stack-trace leaks) and mandatory <code>__Host-</code> / <code>HttpOnly</code> / <code>Secure</code> cookie attributes.</td>
-        </tr>
-        <tr>
-          <td><strong>Chain of Responsibility</strong></td>
-          <td><a href="https://github.com/yoda-dinmd/Locatarius/blob/main/nginx/nginx.conf" target="_blank" rel="noopener"><code>nginx.conf</code></a> → <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/backend/src/Locatarius.Api/Program.cs" target="_blank" rel="noopener"><code>Program.cs</code></a></td>
-          <td>Victor, Gabriel</td>
-          <td>Applies TLS, CSP/headers, proxy sanitization, safe-500 exception catching, rate limiting, CSRF, and auth in strict pipeline order.</td>
-        </tr>
-        <tr>
-          <td><strong>Clean Architecture + Unit of Work + Crypto Dispatch</strong></td>
-          <td><a href="https://github.com/yoda-dinmd/Locatarius/blob/main/backend/Locatarius.slnx" target="_blank" rel="noopener"><code>Locatarius.slnx</code></a>, <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/backend/src/Locatarius.Infrastructure/PasswordHasher.cs" target="_blank" rel="noopener"><code>PasswordHasher.cs</code></a></td>
-          <td>Daniel, Gabriel</td>
-          <td>Isolates domain entities from EF Core persistence mappings and allows seamless SHA-256→SHA-512 hash upgrades via self-describing hash prefixes.</td>
-        </tr>
-      </tbody>
-    </table>
-  </section>
+            <rect
+              x="684"
+              y="178"
+              width="262"
+              height="76"
+              rx="7"
+              fill="#ffffff"
+              stroke="#475569"
+            />
+            <text
+              x="694"
+              y="196"
+              font-family="Segoe UI, sans-serif"
+              font-size="11"
+              font-weight="700"
+              fill="#0f172a"
+            >
+              Crypto &amp; Null Object Audit
+            </text>
+            <text
+              x="694"
+              y="212"
+              font-family="Segoe UI, sans-serif"
+              font-size="10"
+              fill="#334155"
+            >
+              • PasswordHasher (SHA-512 220k + rehash)
+            </text>
+            <text
+              x="694"
+              y="227"
+              font-family="Segoe UI, sans-serif"
+              font-size="10"
+              fill="#334155"
+            >
+              • SecurityAuditLogger + .Null (UUID-only)
+            </text>
+            <text
+              x="694"
+              y="242"
+              font-family="Segoe UI, sans-serif"
+              font-size="10"
+              fill="#334155"
+            >
+              • SessionTokenGenerator (SHA-256)
+            </text>
 
-  <section class="section">
-    <h2>6. Defense-in-Depth Security Matrix (How Every Layer Protects Locatarius)</h2>
-    <table>
-      <thead>
-        <tr>
-          <th>Layer</th>
-          <th>Threats Mitigated</th>
-          <th>Implemented Controls</th>
-          <th>Verification Proof</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>Browser / UI</strong></td>
-          <td>XSS token theft, clickjacking, CSRF, stale PII after expiry</td>
-          <td>Zero <code>localStorage</code>/<code>sessionStorage</code> auth, React text escaping, CSP + <code>nosniff</code> + <code>no-referrer</code>, in-memory <code>X-CSRF-TOKEN</code>, immediate password clearing, <code>401</code> DOM eviction</td>
-          <td><code>auth.test.ts</code>, <code>App.test.tsx</code>, <code>ResidentFormDialog.test.tsx</code>, <code>smoke-local.py</code></td>
-        </tr>
-        <tr>
-          <td><strong>Edge Proxy (nginx)</strong></td>
-          <td>MITM downgrade, rate-limit IP spoofing, direct container access</td>
-          <td>TLS 1.2/1.3 only, HTTP 301→HTTPS, overwrites <code>X-Forwarded-*</code>, backend/frontend internal-only (no host ports)</td>
-          <td><code>smoke-local.py</code> TLS/CA chain check, <code>docker inspect</code> port-binding check, spoofed header 429 test</td>
-        </tr>
-        <tr>
-          <td><strong>API Boundary</strong></td>
-          <td>Oversized JSON DoS, mass assignment (<code>role</code>), malformed Unicode, error leakage</td>
-          <td>16 KiB streaming cap (<code>413</code>), <code>application/json</code> enforcement (<code>415</code>), allowlisted keys only, unpaired surrogate rejection, <code>ApiErrors</code> safe envelope + global 500 shield</td>
-          <td><code>AuthHttpTests</code>, <code>ResidentAdministrationHttpTests</code>, <code>IssuesHttpTests</code></td>
-        </tr>
-        <tr>
-          <td><strong>Auth &amp; AuthZ</strong></td>
-          <td>Credential stuffing, brute-force race, account enumeration, IDOR, stale-cookie replay</td>
-          <td><code>PBKDF2-SHA512</code> (220k) + transparent rehash, dummy-hash timing equalization, generic <code>401</code>, PostgreSQL <code>FOR UPDATE</code> 5-strike lockout, <code>SessionAuthorizationService</code>, <code>Building.AdminId</code> scoping (indistinguishable <code>404</code>), atomic session deletion</td>
-          <td><code>PasswordHasherTests</code>, <code>PostgresAuthenticationTests</code>, <code>SessionAuthorizationServiceTests</code>, <code>smoke-local.py</code></td>
-        </tr>
-        <tr>
-          <td><strong>Database (PostgreSQL 18)</strong></td>
-          <td>SQL injection, post-compromise DDL/schema tampering</td>
-          <td>EF Core parameterized queries + <code>FromSqlInterpolated</code>; 3 roles (<code>locatarius_admin</code>, non-superuser <code>locatarius_migrator</code>, DML-only <code>locatarius_app</code> without <code>__EFMigrationsHistory</code>)</td>
-          <td><code>PostgresDatabaseSeederTests</code>, <code>smoke-local.py</code> live SQL privilege assertions</td>
-        </tr>
-        <tr>
-          <td><strong>Observability &amp; Supply Chain</strong></td>
-          <td>Blind attacks, secret leaks in logs, vulnerable libraries</td>
-          <td><code>SecurityAuditLogger</code> (8 UUID-only events, zero emails/passwords/tokens) + NuGet CVE upgrade to <code>10.0.13</code> (#120)</td>
-          <td><code>SecurityAuditLoggerTests</code> (517 lines), Docker log redaction check in <code>smoke-local.py</code>, CI <code>--warnaserror</code></td>
-        </tr>
-      </tbody>
-    </table>
+            <rect
+              x="684"
+              y="268"
+              width="262"
+              height="66"
+              rx="7"
+              fill="#eef2ff"
+              stroke="#4338ca"
+            />
+            <text
+              x="694"
+              y="286"
+              font-family="Segoe UI, sans-serif"
+              font-size="11"
+              font-weight="700"
+              fill="#312e81"
+            >
+              EF Core Unit of Work &amp; Seeders
+            </text>
+            <text
+              x="694"
+              y="302"
+              font-family="Segoe UI, sans-serif"
+              font-size="10"
+              fill="#3730a3"
+            >
+              • LocatariusDbContext + 11 Entity Configs
+            </text>
+            <text
+              x="694"
+              y="317"
+              font-family="Segoe UI, sans-serif"
+              font-size="10"
+              fill="#3730a3"
+            >
+              • DatabaseSeeder / DemoDataSeeder
+            </text>
 
-    <div class="callout">
-      <strong>Honest Limitations to State Proactively (Instructors Reward Transparency):</strong>
-      MFA (TOTP) and OAuth 2.0/OIDC are not implemented yet; <code>TransparencyPage.tsx</code> uses static demo data (and 2 inline styles requiring <code>style-src 'unsafe-inline'</code>); local HTTPS uses a self-signed dev CA rather than public CA + HSTS + cloud KMS disk encryption; and Vitest is run locally rather than yet in CI's frontend job.
-    </div>
-  </section>
+            <!-- Connecting arrows -->
+            <line
+              x1="170"
+              y1="142"
+              x2="170"
+              y2="156"
+              stroke="#0f172a"
+              stroke-width="1.4"
+              marker-end="url(#pArrow)"
+            />
+            <line
+              x1="170"
+              y1="224"
+              x2="170"
+              y2="238"
+              stroke="#0f172a"
+              stroke-width="1.4"
+              marker-end="url(#pArrow)"
+            />
+            <line
+              x1="306"
+              y1="285"
+              x2="367"
+              y2="202"
+              stroke="#0a6e5f"
+              stroke-width="1.8"
+              marker-end="url(#pArrow)"
+            />
+            <line
+              x1="495"
+              y1="146"
+              x2="495"
+              y2="160"
+              stroke="#0f172a"
+              stroke-width="1.4"
+              marker-end="url(#pArrow)"
+            />
+            <line
+              x1="495"
+              y1="244"
+              x2="495"
+              y2="258"
+              stroke="#0f172a"
+              stroke-width="1.4"
+              marker-end="url(#pArrow)"
+            />
+            <line
+              x1="621"
+              y1="200"
+              x2="682"
+              y2="122"
+              stroke="#0f172a"
+              stroke-width="1.8"
+              marker-end="url(#pArrow)"
+            />
+            <line
+              x1="815"
+              y1="164"
+              x2="815"
+              y2="176"
+              stroke="#0f172a"
+              stroke-width="1.4"
+              marker-end="url(#pArrow)"
+            />
+            <line
+              x1="815"
+              y1="254"
+              x2="815"
+              y2="266"
+              stroke="#0f172a"
+              stroke-width="1.4"
+              marker-end="url(#pArrow)"
+            />
+          </svg>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Design Pattern</th>
+              <th>Where in Code</th>
+              <th>Owner(s)</th>
+              <th>Problem Solved</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Facade</strong></td>
+              <td>
+                <a
+                  href="https://github.com/yoda-dinmd/Locatarius/blob/main/frontend/src/api/client.ts"
+                  target="_blank"
+                  rel="noopener"
+                  ><code>api/client.ts</code></a
+                >, <code>auth.ts</code>, <code>issues.ts</code>,
+                <code>residents.ts</code>
+              </td>
+              <td>Gabriela, Daniel, Loredana</td>
+              <td>
+                Hides HttpOnly cookies, in-memory CSRF token caching/retry, JSON
+                encoding, and <code>ApiError</code> decoding from all UI
+                components.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Command + Rollback</strong></td>
+              <td>
+                <a
+                  href="https://github.com/yoda-dinmd/Locatarius/blob/main/frontend/src/features/issue-triage/IssueTriage.tsx#L19-L30"
+                  target="_blank"
+                  rel="noopener"
+                  ><code>IssueTriage.tsx</code></a
+                >
+              </td>
+              <td>Daniel</td>
+              <td>
+                Turns drag-and-drop &amp; modal edits into uniform
+                <code>IssueCommand</code> objects with optimistic UI apply,
+                per-issue locking, and snapshot rollback on failure.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>State Machine</strong></td>
+              <td>
+                <a
+                  href="https://github.com/yoda-dinmd/Locatarius/blob/main/backend/src/Locatarius.Infrastructure/Auth/SessionAuthorizationService.cs"
+                  target="_blank"
+                  rel="noopener"
+                  ><code>SessionAuthorizationService.cs</code></a
+                >,
+                <a
+                  href="https://github.com/yoda-dinmd/Locatarius/blob/main/frontend/src/hooks/useAsyncResource.ts"
+                  target="_blank"
+                  rel="noopener"
+                  ><code>useAsyncResource.ts</code></a
+                >,
+                <a
+                  href="https://github.com/yoda-dinmd/Locatarius/blob/main/frontend/src/App.tsx#L16-L19"
+                  target="_blank"
+                  rel="noopener"
+                  ><code>App.tsx</code></a
+                >
+              </td>
+              <td>Loredana, Gabriel, Gabriela, Daniel</td>
+              <td>
+                Enforces <code>PasswordChange → Full → Revoked</code> server
+                session states and compile-time exhaustive frontend UI states
+                (<code>loading | error | ready</code>).
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Adapter / Type Guard</strong></td>
+              <td>
+                <a
+                  href="https://github.com/yoda-dinmd/Locatarius/blob/main/frontend/src/auth/issues.ts#L28-L86"
+                  target="_blank"
+                  rel="noopener"
+                  ><code>issues.ts</code></a
+                >,
+                <a
+                  href="https://github.com/yoda-dinmd/Locatarius/blob/main/frontend/src/auth/auth.ts#L26-L39"
+                  target="_blank"
+                  rel="noopener"
+                  ><code>auth.ts</code></a
+                >, <code>residents.ts</code>
+              </td>
+              <td>Daniel, Gabriela, Loredana</td>
+              <td>
+                Validates external JSON shapes at the API boundary and converts
+                DTOs into UI-safe models before React renders them.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Null Object</strong></td>
+              <td>
+                <a
+                  href="https://github.com/yoda-dinmd/Locatarius/blob/main/backend/src/Locatarius.Infrastructure/Auth/SecurityAuditLogger.cs#L36-L37"
+                  target="_blank"
+                  rel="noopener"
+                  ><code>SecurityAuditLogger.Null</code></a
+                >
+              </td>
+              <td>Victor</td>
+              <td>
+                Provides a zero-branch no-op logger fallback so auth/resident
+                services never need null checks and tests stay clean.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Static Factory Method</strong></td>
+              <td>
+                <a
+                  href="https://github.com/yoda-dinmd/Locatarius/blob/main/backend/src/Locatarius.Api/json/ApiErrors.cs"
+                  target="_blank"
+                  rel="noopener"
+                  ><code>ApiErrors.cs</code></a
+                >,
+                <a
+                  href="https://github.com/yoda-dinmd/Locatarius/blob/main/backend/src/Locatarius.Api/Auth/SessionCookieOptions.cs"
+                  target="_blank"
+                  rel="noopener"
+                  ><code>SessionCookieOptions.cs</code></a
+                >
+              </td>
+              <td>Gabriel</td>
+              <td>
+                Guarantees uniform safe error envelopes (zero stack-trace leaks)
+                and mandatory <code>__Host-</code> / <code>HttpOnly</code> /
+                <code>Secure</code> cookie attributes.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Chain of Responsibility</strong></td>
+              <td>
+                <a
+                  href="https://github.com/yoda-dinmd/Locatarius/blob/main/nginx/nginx.conf"
+                  target="_blank"
+                  rel="noopener"
+                  ><code>nginx.conf</code></a
+                >
+                →
+                <a
+                  href="https://github.com/yoda-dinmd/Locatarius/blob/main/backend/src/Locatarius.Api/Program.cs"
+                  target="_blank"
+                  rel="noopener"
+                  ><code>Program.cs</code></a
+                >
+              </td>
+              <td>Victor, Gabriel</td>
+              <td>
+                Applies TLS, CSP/headers, proxy sanitization, safe-500 exception
+                catching, rate limiting, CSRF, and auth in strict pipeline
+                order.
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <strong
+                  >Clean Architecture + Unit of Work + Crypto Dispatch</strong
+                >
+              </td>
+              <td>
+                <a
+                  href="https://github.com/yoda-dinmd/Locatarius/blob/main/backend/Locatarius.slnx"
+                  target="_blank"
+                  rel="noopener"
+                  ><code>Locatarius.slnx</code></a
+                >,
+                <a
+                  href="https://github.com/yoda-dinmd/Locatarius/blob/main/backend/src/Locatarius.Infrastructure/PasswordHasher.cs"
+                  target="_blank"
+                  rel="noopener"
+                  ><code>PasswordHasher.cs</code></a
+                >
+              </td>
+              <td>Daniel, Gabriel</td>
+              <td>
+                Isolates domain entities from EF Core persistence mappings and
+                allows seamless SHA-256→SHA-512 hash upgrades via
+                self-describing hash prefixes.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
 
-  <section class="section">
-    <h2>7. Wednesday 12–15 Minute Presentation Run-of-Show</h2>
-    <table>
-      <thead>
-        <tr>
-          <th>Time</th>
-          <th>Speaker</th>
-          <th>Topic &amp; Live Action</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>0:00 – 2:30</strong></td>
-          <td><strong>Victor</strong></td>
-          <td>Show <strong>Deployment UML</strong> &amp; threat model: nginx TLS edge, internal-only containers, 3 PostgreSQL roles, CSP headers, redacted audit logs &amp; green CI / <code>smoke-local.py</code>.</td>
-        </tr>
-        <tr>
-          <td><strong>2:30 – 5:00</strong></td>
-          <td><strong>Gabriel</strong></td>
-          <td>Explain <strong>PBKDF2-SHA512 (220k) + transparent rehash</strong>, <code>FOR UPDATE</code> lockout concurrency, <code>ApiErrors</code>/<code>SessionCookieOptions</code> factories, and logical deactivation with atomic session deletion.</td>
-        </tr>
-        <tr>
-          <td><strong>5:00 – 7:30</strong></td>
-          <td><strong>Gabriela</strong></td>
-          <td>Live demo: Admin login → DevTools proof (<code>__Host-locatarius</code> HttpOnly/Secure, empty <code>localStorage</code>, CSP header). Explain <code>api/client.ts</code> <strong>CSRF Facade</strong>, <code>IdentityState</code>, and Vitest/Playwright suites.</td>
-        </tr>
-        <tr>
-          <td><strong>7:30 – 10:00</strong></td>
-          <td><strong>Loredana</strong></td>
-          <td>Live demo: Forced password change → Create resident in <code>/residents</code> → Resident login → restricted <code>403</code> → password change → later Admin deactivates resident → instant <code>401</code> eviction. Show <strong>State Machine UML</strong> &amp; <code>SessionAuthorizationService</code>.</td>
-        </tr>
-        <tr>
-          <td><strong>10:00 – 12:30</strong></td>
-          <td><strong>Daniel</strong></td>
-          <td>Live demo: Resident reports issue → Admin drags card on Kanban board. Explain <strong>Clean Architecture + ERD/Seeding</strong>, building-scoped anti-IDOR <code>404</code>s, and <strong>Command Pattern + Rollback</strong> in <code>IssueTriage.tsx</code>.</td>
-        </tr>
-        <tr>
-          <td><strong>12:30 – 14:00</strong></td>
-          <td><strong>All / Victor</strong></td>
-          <td>Recap <strong>Sequence UML</strong>, backup/restore &amp; incident drill evidence (#119), honest residual risks (MFA, OAuth, Transparency backend, KMS), and open for professor Q&amp;A.</td>
-        </tr>
-      </tbody>
-    </table>
-  </section>
+      <section class="section">
+        <h2>
+          6. Defense-in-Depth Security Matrix (How Every Layer Protects
+          Locatarius)
+        </h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Layer</th>
+              <th>Threats Mitigated</th>
+              <th>Implemented Controls</th>
+              <th>Verification Proof</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Browser / UI</strong></td>
+              <td>
+                XSS token theft, clickjacking, CSRF, stale PII after expiry
+              </td>
+              <td>
+                Zero <code>localStorage</code>/<code>sessionStorage</code> auth,
+                React text escaping, CSP + <code>nosniff</code> +
+                <code>no-referrer</code>, in-memory <code>X-CSRF-TOKEN</code>,
+                immediate password clearing, <code>401</code> DOM eviction
+              </td>
+              <td>
+                <code>auth.test.ts</code>, <code>App.test.tsx</code>,
+                <code>ResidentFormDialog.test.tsx</code>,
+                <code>smoke-local.py</code>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Edge Proxy (nginx)</strong></td>
+              <td>
+                MITM downgrade, rate-limit IP spoofing, direct container access
+              </td>
+              <td>
+                TLS 1.2/1.3 only, HTTP 301→HTTPS, overwrites
+                <code>X-Forwarded-*</code>, backend/frontend internal-only (no
+                host ports)
+              </td>
+              <td>
+                <code>smoke-local.py</code> TLS/CA chain check,
+                <code>docker inspect</code> port-binding check, spoofed header
+                429 test
+              </td>
+            </tr>
+            <tr>
+              <td><strong>API Boundary</strong></td>
+              <td>
+                Oversized JSON DoS, mass assignment (<code>role</code>),
+                malformed Unicode, error leakage
+              </td>
+              <td>
+                16 KiB streaming cap (<code>413</code>),
+                <code>application/json</code> enforcement (<code>415</code>),
+                allowlisted keys only, unpaired surrogate rejection,
+                <code>ApiErrors</code> safe envelope + global 500 shield
+              </td>
+              <td>
+                <code>AuthHttpTests</code>,
+                <code>ResidentAdministrationHttpTests</code>,
+                <code>IssuesHttpTests</code>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Auth &amp; AuthZ</strong></td>
+              <td>
+                Credential stuffing, brute-force race, account enumeration,
+                IDOR, stale-cookie replay
+              </td>
+              <td>
+                <code>PBKDF2-SHA512</code> (220k) + transparent rehash,
+                dummy-hash timing equalization, generic <code>401</code>,
+                PostgreSQL <code>FOR UPDATE</code> 5-strike lockout,
+                <code>SessionAuthorizationService</code>,
+                <code>Building.AdminId</code> scoping (indistinguishable
+                <code>404</code>), atomic session deletion
+              </td>
+              <td>
+                <code>PasswordHasherTests</code>,
+                <code>PostgresAuthenticationTests</code>,
+                <code>SessionAuthorizationServiceTests</code>,
+                <code>smoke-local.py</code>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Database (PostgreSQL 18)</strong></td>
+              <td>SQL injection, post-compromise DDL/schema tampering</td>
+              <td>
+                EF Core parameterized queries +
+                <code>FromSqlInterpolated</code>; 3 roles
+                (<code>locatarius_admin</code>, non-superuser
+                <code>locatarius_migrator</code>, DML-only
+                <code>locatarius_app</code> without
+                <code>__EFMigrationsHistory</code>)
+              </td>
+              <td>
+                <code>PostgresDatabaseSeederTests</code>,
+                <code>smoke-local.py</code> live SQL privilege assertions
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Observability &amp; Supply Chain</strong></td>
+              <td>Blind attacks, secret leaks in logs, vulnerable libraries</td>
+              <td>
+                <code>SecurityAuditLogger</code> (8 UUID-only events, zero
+                emails/passwords/tokens) + NuGet CVE upgrade to
+                <code>10.0.13</code> (#120)
+              </td>
+              <td>
+                <code>SecurityAuditLoggerTests</code> (517 lines), Docker log
+                redaction check in <code>smoke-local.py</code>, CI
+                <code>--warnaserror</code>
+              </td>
+            </tr>
+          </tbody>
+        </table>
 
-  <p class="footer">Master standalone guide generated from Locatarius git history (2026-12-07). Open offline in any browser or zip this folder to share with the team.</p>
-</main>
-</body>
+        <div class="callout">
+          <strong
+            >Honest Limitations to State Proactively (Instructors Reward
+            Transparency):</strong
+          >
+          MFA (TOTP) and OAuth 2.0/OIDC are not implemented yet;
+          <code>TransparencyPage.tsx</code> uses static demo data (and 2 inline
+          styles requiring <code>style-src 'unsafe-inline'</code>); local HTTPS
+          uses a self-signed dev CA rather than public CA + HSTS + cloud KMS
+          disk encryption; and Vitest is run locally rather than yet in CI's
+          frontend job.
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>7. Wednesday 12–15 Minute Presentation Run-of-Show</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Speaker</th>
+              <th>Topic &amp; Live Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>0:00 – 2:30</strong></td>
+              <td><strong>Victor</strong></td>
+              <td>
+                Show <strong>Deployment UML</strong> &amp; threat model: nginx
+                TLS edge, internal-only containers, 3 PostgreSQL roles, CSP
+                headers, redacted audit logs &amp; green CI /
+                <code>smoke-local.py</code>.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>2:30 – 5:00</strong></td>
+              <td><strong>Gabriel</strong></td>
+              <td>
+                Explain
+                <strong>PBKDF2-SHA512 (220k) + transparent rehash</strong>,
+                <code>FOR UPDATE</code> lockout concurrency,
+                <code>ApiErrors</code>/<code>SessionCookieOptions</code>
+                factories, and logical deactivation with atomic session
+                deletion.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>5:00 – 7:30</strong></td>
+              <td><strong>Gabriela</strong></td>
+              <td>
+                Live demo: Admin login → DevTools proof (<code
+                  >__Host-locatarius</code
+                >
+                HttpOnly/Secure, empty <code>localStorage</code>, CSP header).
+                Explain <code>api/client.ts</code> <strong>CSRF Facade</strong>,
+                <code>IdentityState</code>, and Vitest/Playwright suites.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>7:30 – 10:00</strong></td>
+              <td><strong>Loredana</strong></td>
+              <td>
+                Live demo: Forced password change → Create resident in
+                <code>/residents</code> → Resident login → restricted
+                <code>403</code> → password change → later Admin deactivates
+                resident → instant <code>401</code> eviction. Show
+                <strong>State Machine UML</strong> &amp;
+                <code>SessionAuthorizationService</code>.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>10:00 – 12:30</strong></td>
+              <td><strong>Daniel</strong></td>
+              <td>
+                Live demo: Resident reports issue → Admin drags card on Kanban
+                board. Explain
+                <strong>Clean Architecture + ERD/Seeding</strong>,
+                building-scoped anti-IDOR <code>404</code>s, and
+                <strong>Command Pattern + Rollback</strong> in
+                <code>IssueTriage.tsx</code>.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>12:30 – 14:00</strong></td>
+              <td><strong>All</strong></td>
+              <td>
+                Recap <strong>Sequence UML</strong>, pending backup/restore &amp;
+                incident drill (#119, in progress), honest residual risks (MFA,
+                OAuth, Transparency backend, KMS), and open for professor
+                Q&amp;A.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <p class="footer">
+        Master presentation guide generated from Locatarius git history
+        (2026-12-07). Hosted on GitHub Pages for the team.
+      </p>
+    </main>
+  </body>
 </html>

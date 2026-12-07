@@ -1,0 +1,1338 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Loredana Tacu — Locatarius Contribution Brief</title>
+    <style>
+      :root {
+        --bg: #f6f8fa;
+        --surface: #ffffff;
+        --surface-alt: #f0f7f5;
+        --ink: #0f172a;
+        --muted: #475569;
+        --border: #dbe3ea;
+        --brand: #0a6e5f;
+        --brand-dark: #064e43;
+        --brand-soft: #e4f3ef;
+        --warn-bg: #fff8e6;
+        --warn-border: #f0c36d;
+        --warn-ink: #7c4a03;
+        --code-bg: #0f172a;
+        --code-ink: #e2e8f0;
+        --accent-blue: #1d4ed8;
+        --radius: 12px;
+        --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial,
+          sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        line-height: 1.58;
+      }
+      a {
+        color: var(--brand);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: #0b2220;
+        color: #f8fafc;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .topbar-inner {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 12px 20px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px 18px;
+      }
+      .brand {
+        font-weight: 700;
+        font-size: 1rem;
+        letter-spacing: 0.01em;
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .brand-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: #34d399;
+        display: inline-block;
+      }
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .nav a {
+        color: #cbd5e1;
+        font-size: 0.88rem;
+        padding: 6px 11px;
+        border-radius: 8px;
+        transition:
+          background 0.15s,
+          color 0.15s;
+      }
+      .nav a:hover {
+        background: rgba(255, 255, 255, 0.12);
+        color: #ffffff;
+        text-decoration: none;
+      }
+      .nav a.active {
+        background: var(--brand);
+        color: #ffffff;
+        font-weight: 600;
+      }
+      .container {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 28px 20px 64px;
+      }
+      .hero {
+        background: linear-gradient(135deg, #0b2220 0%, #0a584c 100%);
+        color: #ffffff;
+        border-radius: 16px;
+        padding: 28px 30px;
+        box-shadow: var(--shadow);
+        margin-bottom: 24px;
+      }
+      .hero-eyebrow {
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-size: 0.76rem;
+        color: #99f6e4;
+        font-weight: 700;
+        margin: 0 0 6px;
+      }
+      .hero h1 {
+        margin: 0 0 10px;
+        font-size: 1.9rem;
+        line-height: 1.2;
+      }
+      .hero p {
+        margin: 0;
+        color: #d1fae5;
+        max-width: 78ch;
+        font-size: 1rem;
+      }
+      .meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 18px;
+      }
+      .pill {
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        color: #ffffff;
+        padding: 5px 12px;
+        border-radius: 999px;
+        font-size: 0.83rem;
+        font-weight: 500;
+      }
+      .section {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 22px 24px;
+        margin-bottom: 20px;
+        box-shadow: var(--shadow);
+      }
+      .section h2 {
+        margin: 0 0 14px;
+        font-size: 1.26rem;
+        color: var(--ink);
+        border-bottom: 2px solid var(--brand-soft);
+        padding-bottom: 8px;
+      }
+      .section h3 {
+        margin: 18px 0 8px;
+        font-size: 1.03rem;
+        color: var(--brand-dark);
+      }
+      .summary-list {
+        margin: 0;
+        padding-left: 20px;
+      }
+      .summary-list li {
+        margin-bottom: 8px;
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+        gap: 16px;
+      }
+      .card {
+        background: var(--surface-alt);
+        border: 1px solid #cfe3dd;
+        border-radius: 10px;
+        padding: 15px 17px;
+      }
+      .card h3 {
+        margin: 0 0 8px;
+        font-size: 1rem;
+        color: var(--brand-dark);
+      }
+      .card p {
+        margin: 0 0 8px;
+        font-size: 0.93rem;
+      }
+      .card ul {
+        margin: 0;
+        padding-left: 18px;
+        font-size: 0.92rem;
+      }
+      .card li {
+        margin-bottom: 5px;
+      }
+      .badge {
+        display: inline-block;
+        font-size: 0.74rem;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: var(--brand-soft);
+        color: var(--brand-dark);
+        border: 1px solid #b9ded4;
+        vertical-align: middle;
+        margin-left: 6px;
+      }
+      .badge-warn {
+        background: var(--warn-bg);
+        color: var(--warn-ink);
+        border-color: var(--warn-border);
+      }
+      .code-block {
+        margin: 14px 0 18px;
+        border: 1px solid #1e293b;
+        border-radius: 10px;
+        overflow: hidden;
+        background: var(--code-bg);
+      }
+      .code-header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 14px;
+        background: #1e293b;
+        color: #e2e8f0;
+        font-size: 0.84rem;
+      }
+      .code-header a {
+        color: #5eead4;
+        font-weight: 600;
+      }
+      .code-note {
+        padding: 9px 14px;
+        background: #162235;
+        color: #cbd5e1;
+        font-size: 0.85rem;
+        border-bottom: 1px solid #243247;
+      }
+      pre {
+        margin: 0;
+        padding: 13px 14px;
+        overflow-x: auto;
+        color: var(--code-ink);
+        font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+        font-size: 0.82rem;
+        line-height: 1.5;
+      }
+      code {
+        font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+        font-size: 0.87em;
+        background: #eef2f6;
+        padding: 1px 5px;
+        border-radius: 4px;
+      }
+      pre code {
+        background: transparent;
+        padding: 0;
+        font-size: inherit;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 9px 11px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+      }
+      th {
+        background: #f1f5f9;
+        color: #334155;
+        font-weight: 700;
+        font-size: 0.82rem;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+      }
+      .callout {
+        background: var(--warn-bg);
+        border-left: 4px solid var(--warn-border);
+        color: var(--warn-ink);
+        padding: 12px 15px;
+        border-radius: 8px;
+        font-size: 0.92rem;
+        margin: 12px 0;
+      }
+      .qa-item {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 13px 16px;
+        margin-bottom: 10px;
+        background: #fcfdfe;
+      }
+      .qa-q {
+        font-weight: 700;
+        color: var(--ink);
+        margin: 0 0 6px;
+      }
+      .qa-a {
+        margin: 0;
+        color: #334155;
+        font-size: 0.94rem;
+      }
+      details {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px 14px;
+        background: #fafcfd;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+        color: var(--brand-dark);
+      }
+      .svg-wrap {
+        width: 100%;
+        overflow-x: auto;
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px;
+        margin: 12px 0;
+      }
+      .svg-wrap svg {
+        display: block;
+        margin: 0 auto;
+        max-width: 100%;
+        height: auto;
+      }
+      .footer {
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.83rem;
+        margin-top: 28px;
+      }
+      @media print {
+        .topbar {
+          display: none;
+        }
+        body {
+          background: #ffffff;
+        }
+        .section,
+        .hero {
+          box-shadow: none;
+          break-inside: avoid;
+        }
+        .code-block {
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span class="brand-dot"></span>Locatarius — Presentation Briefs
+        </div>
+        <nav class="nav">
+          <a href="index.html">Master Architecture &amp; UML</a
+          ><a href="victor-gafenco.html">Victor Gafenco</a
+          ><a href="gabriel-balan.html">Gabriel Balan</a
+          ><a href="gabriela-pricop.html">Gabriela Pricop</a
+          ><a href="daniel-moisei.html">Daniel Moisei</a
+          ><a href="loredana-tacu.html" class="active">Loredana Tacu</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <p class="hero-eyebrow">Team Member Presentation Brief · Locatarius</p>
+        <h1>Loredana Tacu</h1>
+        <p>
+          Account Lifecycle &amp; First-Login Enforcement, Centralized Session
+          Authorization, Resident Directory &amp; Creation Backend, Accessible
+          CRUD Dialogs (#81), and Live Residents CRUD Integration (#82).
+        </p>
+        <div class="meta-row">
+          <span class="pill">15 commits</span>
+          <span class="pill">WPs: #94, #81, #82</span
+          ><span class="pill"
+            >Presentation Focus: Forced Password Change, Session Auth Service
+            &amp; Full-Stack Resident CRUD</span
+          >
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>1. Your 30-Second Pitch (What You Built)</h2>
+        <ul class="summary-list">
+          <li>
+            <strong
+              >Account Active State, Identity &amp; First-Login Password Change
+              (#94):</strong
+            >
+            Added EF Migration
+            <code>20260923120000_AddUserActiveState</code>
+            (<code>users.is_active</code>), created
+            <code>SessionAuthorizationService</code> (centralized
+            full/restricted session + admin role guard with sliding activity
+            updates), implemented <code>GET /api/auth/me</code> and
+            <code>POST /api/auth/change-password</code> (atomically rotating
+            restricted sessions to full sessions and revoking prior sessions).
+          </li>
+          <li>
+            <strong
+              >Resident Creation &amp; Scoped Directory Backend (#94):</strong
+            >
+            Built <code>ResidentsController</code> (<code
+              >GET /api/residents</code
+            >, <code>POST /api/residents</code>),
+            <code>ApartmentsController</code> (<code>GET /api/apartments</code
+            >), <code>ResidentRequestValidator</code> (rejecting unknown keys
+            &amp; unpaired Unicode surrogates), and
+            <code>ResidentAdministrationService</code> (atomic user + role +
+            credential creation scoped to <code>Building.AdminId</code>), plus
+            PostgreSQL integration tests.
+          </li>
+          <li>
+            <strong>Accessible Resident CRUD Dialogs (#81):</strong> Built
+            <code>ResidentFormDialog.tsx</code> (create/edit modes, zero
+            password fields in edit mode, immediate credential clearing,
+            localized Romanian error &amp; unmapped-field fallback handling,
+            document-level keyboard focus trap + Escape guard) and
+            <code>ConfirmResidentDeactivation.tsx</code>, backed by 422 lines of
+            Vitest tests.
+          </li>
+          <li>
+            <strong
+              >Live Residents Directory Wiring &amp; Expired Session Eviction
+              (#82, PR #37):</strong
+            >
+            Created <code>frontend/src/api/residents.ts</code> over the shared
+            CSRF client, wired <code>Residents.tsx</code> to live parallel API
+            calls (deleting <code>residentsMock.json</code>), added
+            post-deactivation keyboard focus recovery, and added automatic
+            <code>401</code> session eviction in <code>App.tsx</code> so expired
+            admin sessions immediately clear PII and return to login.
+          </li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>2. Detailed Contributions &amp; Repo Links</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>
+              1. SessionAuthorizationService, /api/auth/me &amp; First-Login
+              Gate (#94)
+            </h3>
+            <p>
+              Built the central server-side authorization gate shared by Auth,
+              Residents, Apartments, and Issues controllers.
+            </p>
+            <ul>
+              <li>
+                Added <code>users.is_active</code> via Migration
+                <code>20260923120000_AddUserActiveState</code> so inactive users
+                are rejected on login and session resolution.
+              </li>
+              <li>
+                <code>SessionAuthorizationService.AuthorizeAsync</code> checks
+                session validity, active account state, required
+                <code>SessionType</code> (<code>Full</code> vs
+                <code>PasswordChange</code>), admin role, and conditionally
+                slides full-session activity.
+              </li>
+              <li>
+                Implemented <code>POST /api/auth/change-password</code> with
+                <code>ChangePasswordRequestValidator</code> (15–128 chars,
+                confirmation match) rotating the session cookie and revoking old
+                sessions.
+              </li>
+            </ul>
+            <p style="margin-top: 10px; font-size: 0.84rem; color: #475569">
+              <strong>Repo files:</strong>
+              <a
+                href="https://github.com/yoda-dinmd/Locatarius/blob/main/backend/src/Locatarius.Infrastructure/Auth/SessionAuthorizationService.cs"
+                target="_blank"
+                rel="noopener"
+                ><code
+                  >backend/src/Locatarius.Infrastructure/Auth/SessionAuthorizationService.cs</code
+                ></a
+              >
+              ·
+              <a
+                href="https://github.com/yoda-dinmd/Locatarius/blob/main/backend/src/Locatarius.Api/Validation/ChangePasswordRequestValidator.cs"
+                target="_blank"
+                rel="noopener"
+                ><code
+                  >backend/src/Locatarius.Api/Validation/ChangePasswordRequestValidator.cs</code
+                ></a
+              >
+              ·
+              <a
+                href="https://github.com/yoda-dinmd/Locatarius/blob/main/backend/src/Locatarius.Infrastructure/Persistence/Migrations/20260923120000_AddUserActiveState.cs"
+                target="_blank"
+                rel="noopener"
+                ><code
+                  >backend/src/Locatarius.Infrastructure/Persistence/Migrations/20260923120000_AddUserActiveState.cs</code
+                ></a
+              >
+              ·
+              <a
+                href="https://github.com/yoda-dinmd/Locatarius/blob/main/backend/tests/Locatarius.Infrastructure.Tests/AuthIdentityHttpTests.cs"
+                target="_blank"
+                rel="noopener"
+                ><code
+                  >backend/tests/Locatarius.Infrastructure.Tests/AuthIdentityHttpTests.cs</code
+                ></a
+              >
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>
+              2. Resident Creation &amp; Apartments Directory API (#94)
+            </h3>
+            <p>
+              Delivered the admin onboarding API and planned the full Resident
+              CRUD architecture.
+            </p>
+            <ul>
+              <li>
+                Built <code>GET /api/residents</code>,
+                <code>POST /api/residents</code>, and
+                <code>GET /api/apartments</code> scoped strictly to
+                <code>Building.AdminId == adminId</code>.
+              </li>
+              <li>
+                Atomically persists <code>User</code> +
+                <code>UserRole (Resident)</code> +
+                <code>UserCredential (MustChangePassword = true)</code> in one
+                <code>SaveChangesAsync</code>, detaching entities cleanly on
+                PostgreSQL unique-email violation (<code>409 EMAIL_EXISTS</code
+                >).
+              </li>
+              <li>
+                Hardened JSON parsing against unpaired UTF-16 surrogate escapes
+                and covered persistence + concurrency in PostgreSQL tests.
+              </li>
+            </ul>
+            <p style="margin-top: 10px; font-size: 0.84rem; color: #475569">
+              <strong>Repo files:</strong>
+              <a
+                href="https://github.com/yoda-dinmd/Locatarius/blob/main/backend/src/Locatarius.Api/Controllers/ResidentsController.cs"
+                target="_blank"
+                rel="noopener"
+                ><code
+                  >backend/src/Locatarius.Api/Controllers/ResidentsController.cs</code
+                ></a
+              >
+              ·
+              <a
+                href="https://github.com/yoda-dinmd/Locatarius/blob/main/backend/src/Locatarius.Api/Controllers/ApartmentsController.cs"
+                target="_blank"
+                rel="noopener"
+                ><code
+                  >backend/src/Locatarius.Api/Controllers/ApartmentsController.cs</code
+                ></a
+              >
+              ·
+              <a
+                href="https://github.com/yoda-dinmd/Locatarius/blob/main/backend/src/Locatarius.Infrastructure/Residents/ResidentAdministrationService.cs"
+                target="_blank"
+                rel="noopener"
+                ><code
+                  >backend/src/Locatarius.Infrastructure/Residents/ResidentAdministrationService.cs</code
+                ></a
+              >
+              ·
+              <a
+                href="https://github.com/yoda-dinmd/Locatarius/blob/main/backend/tests/Locatarius.Infrastructure.Tests/PostgresResidentCreationTests.cs"
+                target="_blank"
+                rel="noopener"
+                ><code
+                  >backend/tests/Locatarius.Infrastructure.Tests/PostgresResidentCreationTests.cs</code
+                ></a
+              >
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>3. Accessible Resident Action Dialogs (#81)</h3>
+            <p>
+              Built WCAG-conscious create/edit and deactivation confirmation
+              modals with hardened error handling.
+            </p>
+            <ul>
+              <li>
+                <code>ResidentFormDialog.tsx</code> handles create (with 15–128
+                char temp password) and edit (without password fields or role
+                dropdown), clearing password state immediately on close, cancel,
+                error, or success.
+              </li>
+              <li>
+                Document-level <code>keydown</code> + dialog
+                <code>Tab</code> trap keeps keyboard focus inside the modal even
+                if focus lands on background controls, and blocks
+                <code>Escape</code> while submitting.
+              </li>
+              <li>
+                Maps <code>409 EMAIL_EXISTS</code>,
+                <code>APARTMENT_NOT_FOUND</code>, and unmapped field errors to
+                localized Romanian alerts so save failures never fail silently
+                or leak raw English messages.
+              </li>
+            </ul>
+            <p style="margin-top: 10px; font-size: 0.84rem; color: #475569">
+              <strong>Repo files:</strong>
+              <a
+                href="https://github.com/yoda-dinmd/Locatarius/blob/main/frontend/src/components/ResidentFormDialog.tsx"
+                target="_blank"
+                rel="noopener"
+                ><code>frontend/src/components/ResidentFormDialog.tsx</code></a
+              >
+              ·
+              <a
+                href="https://github.com/yoda-dinmd/Locatarius/blob/main/frontend/src/components/ConfirmResidentDeactivation.tsx"
+                target="_blank"
+                rel="noopener"
+                ><code
+                  >frontend/src/components/ConfirmResidentDeactivation.tsx</code
+                ></a
+              >
+              ·
+              <a
+                href="https://github.com/yoda-dinmd/Locatarius/blob/main/frontend/src/components/ResidentFormDialog.test.tsx"
+                target="_blank"
+                rel="noopener"
+                ><code
+                  >frontend/src/components/ResidentFormDialog.test.tsx</code
+                ></a
+              >
+              ·
+              <a
+                href="https://github.com/yoda-dinmd/Locatarius/blob/main/frontend/src/styles/Residents.css"
+                target="_blank"
+                rel="noopener"
+                ><code>frontend/src/styles/Residents.css</code></a
+              >
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>
+              4. Live Residents CRUD Integration &amp; 401 Eviction (#82)
+            </h3>
+            <p>
+              Connected the Residents directory page to live backend CRUD and
+              removed all mock resident data.
+            </p>
+            <ul>
+              <li>
+                Created
+                <code>frontend/src/api/residents.ts</code>
+                (<code>fetchResidents</code>, <code>fetchApartments</code>,
+                <code>createResident</code>, <code>updateResident</code>,
+                <code>deactivateResident</code>) over the shared CSRF client and
+                deleted <code>residentsMock.json</code>.
+              </li>
+              <li>
+                Wired parallel loading (<code>Promise.all</code>), honest error
+                state, create/edit/deactivate state updates, and
+                post-deactivation focus transfer to the row's
+                <code>Editează</code> button.
+              </li>
+              <li>
+                Added <code>onUnauthorized</code> handling in
+                <code>Residents.tsx</code> &amp; <code>App.tsx</code> so any
+                <code>401</code> during load or mutation immediately clears
+                protected resident data and redirects to Login.
+              </li>
+            </ul>
+            <p style="margin-top: 10px; font-size: 0.84rem; color: #475569">
+              <strong>Repo files:</strong>
+              <a
+                href="https://github.com/yoda-dinmd/Locatarius/blob/main/frontend/src/api/residents.ts"
+                target="_blank"
+                rel="noopener"
+                ><code>frontend/src/api/residents.ts</code></a
+              >
+              ·
+              <a
+                href="https://github.com/yoda-dinmd/Locatarius/blob/main/frontend/src/pages/Residents.tsx"
+                target="_blank"
+                rel="noopener"
+                ><code>frontend/src/pages/Residents.tsx</code></a
+              >
+              ·
+              <a
+                href="https://github.com/yoda-dinmd/Locatarius/blob/main/frontend/src/pages/Residents.test.tsx"
+                target="_blank"
+                rel="noopener"
+                ><code>frontend/src/pages/Residents.test.tsx</code></a
+              >
+              ·
+              <a
+                href="https://github.com/yoda-dinmd/Locatarius/blob/main/frontend/src/App.tsx"
+                target="_blank"
+                rel="noopener"
+                ><code>frontend/src/App.tsx</code></a
+              >
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>3. Key Code Excerpts (What to Point At During Defense)</h2>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span
+              ><strong
+                >Centralized Session &amp; Role Authorization Guard</strong
+              ></span
+            >
+            <a
+              href="https://github.com/yoda-dinmd/Locatarius/blob/main/backend/src/Locatarius.Infrastructure/Auth/SessionAuthorizationService.cs#L28-L68"
+              target="_blank"
+              rel="noopener"
+              >backend/src/Locatarius.Infrastructure/Auth/SessionAuthorizationService.cs#L28-L68
+              ↗</a
+            >
+          </div>
+          <div class="code-note">
+            Point out: every protected controller delegates here — enforces
+            valid session, active user, required SessionType (Full vs
+            PasswordChange), admin role, and sliding activity in one place.
+          </div>
+          <pre><code> 28 |     public async Task&lt;SessionAuthorizationResult&gt; AuthorizeAsync(
+ 29 |         string? rawToken,
+ 30 |         SessionType? requiredType,
+ 31 |         bool requireAdmin,
+ 32 |         CancellationToken cancellationToken)
+ 33 |     {
+ 34 |         var lookup = await authenticationService.ResolveSessionAsync(rawToken, cancellationToken);
+ 35 |         if (!lookup.IsValid)
+ 36 |             return Denied(SessionAuthorizationStatus.Unauthenticated);
+ 37 | 
+ 38 |         var session = lookup.Session!;
+ 39 |         if (session.SessionType is not (SessionType.Full or SessionType.PasswordChange))
+ 40 |             return Denied(SessionAuthorizationStatus.Unauthenticated);
+ 41 | 
+ 42 |         var user = await dbContext.Users.AsNoTracking()
+ 43 |             .Include(u =&gt; u.Credential).Include(u =&gt; u.Role)
+ 44 |             .SingleOrDefaultAsync(u =&gt; u.UserId == session.UserId, cancellationToken);
+ 45 |         if (user is null || !user.IsActive || user.Credential is null
+ 46 |             || user.Role?.Role is not (UserRoleType.Admin or UserRoleType.Resident))
+ 47 |             return Denied(SessionAuthorizationStatus.Unauthenticated);
+ 48 | 
+ 49 |         if (requiredType is not null &amp;&amp; session.SessionType != requiredType)
+ 50 |         {
+ 51 |             Audit.LogAccessDenied(user.UserId);
+ 52 |             return Denied(SessionAuthorizationStatus.WrongSessionType);
+ 53 |         }
+ 54 | 
+ 55 |         if (requireAdmin &amp;&amp; user.Role.Role != UserRoleType.Admin)
+ 56 |         {
+ 57 |             Audit.LogAccessDenied(user.UserId);
+ 58 |             return Denied(SessionAuthorizationStatus.Forbidden);
+ 59 |         }
+ 60 | 
+ 61 |         // Only accepted full sessions slide. A concurrent expiry/revocation
+ 62 |         // detected by the conditional update must still deny the request.
+ 63 |         if (session.SessionType == SessionType.Full
+ 64 |             &amp;&amp; !await authenticationService.RecordAcceptedActivityAsync(session.SessionId, cancellationToken))
+ 65 |             return Denied(SessionAuthorizationStatus.Unauthenticated);
+ 66 | 
+ 67 |         return new(SessionAuthorizationStatus.Authorized, session, user);
+ 68 |     }</code></pre>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span
+              ><strong
+                >Accessible Dialog Error Mapping &amp; Credential
+                Clearing</strong
+              ></span
+            >
+            <a
+              href="https://github.com/yoda-dinmd/Locatarius/blob/main/frontend/src/components/ResidentFormDialog.tsx#L253-L279"
+              target="_blank"
+              rel="noopener"
+              >frontend/src/components/ResidentFormDialog.tsx#L253-L279 ↗</a
+            >
+          </div>
+          <div class="code-note">
+            Point out: clears temporary passwords in BOTH success and catch
+            paths, localizes backend codes (EMAIL_EXISTS, APARTMENT_NOT_FOUND),
+            and guarantees a visible form alert if backend returns an unmapped
+            field error.
+          </div>
+          <pre><code>253 |     try {
+254 |       await onSubmit(submission);
+255 |       clearPasswords();
+256 |       onClose();
+257 |     } catch (caught) {
+258 |       clearPasswords();
+259 | 
+260 |       if (caught instanceof ApiError) {
+261 |         const mappedFieldErrors = pickFieldErrors(caught.fields);
+262 |         const hasVisibleFieldError = Object.values(mappedFieldErrors).some(
+263 |           (messages) =&gt; messages &amp;&amp; messages.length &gt; 0,
+264 |         );
+265 |         setFieldErrors(mappedFieldErrors);
+266 |         if (caught.status === 409 &amp;&amp; caught.code === &quot;EMAIL_EXISTS&quot;) {
+267 |           setFormError(EMAIL_EXISTS_MESSAGE);
+268 |         } else if (caught.code === &quot;APARTMENT_NOT_FOUND&quot;) {
+269 |           setFormError(APARTMENT_NOT_FOUND_MESSAGE);
+270 |         } else if (!hasVisibleFieldError) {
+271 |           setFormError(SAVE_ERROR_MESSAGE);
+272 |         }
+273 |       } else {
+274 |         setFormError(NETWORK_MESSAGE);
+275 |       }
+276 |     } finally {
+277 |       setIsSubmitting(false);
+278 |     }
+279 |   }</code></pre>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span
+              ><strong
+                >Live Residents CRUD &amp; Expired-Session PII
+                Eviction</strong
+              ></span
+            >
+            <a
+              href="https://github.com/yoda-dinmd/Locatarius/blob/main/frontend/src/pages/Residents.tsx#L100-L148"
+              target="_blank"
+              rel="noopener"
+              >frontend/src/pages/Residents.tsx#L100-L148 ↗</a
+            >
+          </div>
+          <div class="code-note">
+            Point out: handles create/update/deactivate cleanly, moves keyboard
+            focus to the row&#x27;s Edit button after Delete becomes disabled,
+            and calls onUnauthorized on 401 to wipe resident PII from the DOM.
+          </div>
+          <pre><code>100 |     if (resident) setFormDialog({ mode: &quot;edit&quot;, resident });
+101 |   }
+102 | 
+103 |   function handleDeleteResident(id: Resident[&quot;id&quot;]) {
+104 |     const resident = residents.find((candidate) =&gt; candidate.id === id);
+105 |     if (resident) setResidentToDeactivate(resident);
+106 |   }
+107 | 
+108 |   async function handleFormSubmit(
+109 |     values: DialogCreateInput | DialogUpdateInput,
+110 |   ): Promise&lt;void&gt; {
+111 |     try {
+112 |       if (formDialog?.mode === &quot;edit&quot;) {
+113 |         const updated = await updateResident(
+114 |           formDialog.resident.id,
+115 |           values as UpdateResidentInput,
+116 |         );
+117 |         setResidents((current) =&gt;
+118 |           current.map((resident) =&gt;
+119 |             resident.id === updated.id ? updated : resident,
+120 |           ),
+121 |         );
+122 |         return;
+123 |       }
+124 | 
+125 |       const created = await createResident(values as CreateResidentInput);
+126 |       setResidents((current) =&gt; [...current, created]);
+127 |     } catch (error) {
+128 |       handleUnauthorized(error, onUnauthorized);
+129 |       throw error;
+130 |     }
+131 |   }
+132 | 
+133 |   async function handleDeactivate(): Promise&lt;void&gt; {
+134 |     if (!residentToDeactivate) return;
+135 |     const residentId = residentToDeactivate.id;
+136 | 
+137 |     try {
+138 |       await deactivateResident(residentId);
+139 |       setResidents((current) =&gt;
+140 |         current.map((resident) =&gt;
+141 |           resident.id === residentId
+142 |             ? { ...resident, isActive: false, status: &quot;Inactiv&quot; }
+143 |             : resident,
+144 |         ),
+145 |       );
+146 |       window.setTimeout(() =&gt; editButtonRefs.current.get(residentId)?.focus());
+147 |     } catch (error) {
+148 |       handleUnauthorized(error, onUnauthorized);</code></pre>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>4. Design Patterns You Implemented</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Centralized Policy / Guard Service (Single Responsibility)</h3>
+            <p>
+              <a
+                href="https://github.com/yoda-dinmd/Locatarius/blob/main/backend/src/Locatarius.Infrastructure/Auth/SessionAuthorizationService.cs"
+                target="_blank"
+                rel="noopener"
+                ><code>SessionAuthorizationService</code></a
+              >
+            </p>
+            <p style="margin-bottom: 0; color: #334155">
+              Consolidates session resolution, active-account check,
+              restricted-vs-full session enforcement, role authorization, and
+              sliding expiry so controllers never drift in security rules.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Controlled Accessible Modal Component + API Facade</h3>
+            <p>
+              <a
+                href="https://github.com/yoda-dinmd/Locatarius/blob/main/frontend/src/components/ResidentFormDialog.tsx"
+                target="_blank"
+                rel="noopener"
+                ><code>ResidentFormDialog</code></a
+              >
+              &amp;
+              <a
+                href="https://github.com/yoda-dinmd/Locatarius/blob/main/frontend/src/api/residents.ts"
+                target="_blank"
+                rel="noopener"
+                ><code>api/residents.ts</code></a
+              >
+            </p>
+            <p style="margin-bottom: 0; color: #334155">
+              Separates reusable accessible dialog UI (focus trap, ARIA modal,
+              error rendering) from CRUD API transport and page state
+              management.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>5. Security Controls You Own (5-Point Rubric)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Control</th>
+              <th>Attack / Problem</th>
+              <th>Implementation</th>
+              <th>Test &amp; Result</th>
+              <th>Limitation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <strong>Forced First-Login Password Change (SEC-01)</strong>
+              </td>
+              <td>
+                New resident using admin-issued temporary password indefinitely
+              </td>
+              <td>
+                <code>SessionAuthorizationService</code> blocks business
+                endpoints for <code>SessionType.PasswordChange</code>;
+                <code>/api/auth/change-password</code> rotates to
+                <code>Full</code> and revokes old sessions
+              </td>
+              <td>
+                <code>AuthIdentityHttpTests</code> +
+                <code>SessionAuthorizationServiceTests</code> + E2E smoke test
+                verify 403 before change and 200 after
+              </td>
+              <td>
+                Admin delivers temporary password out-of-band (no automated
+                email reset)
+              </td>
+            </tr>
+
+            <tr>
+              <td>
+                <strong
+                  >Atomic Resident Provisioning &amp; Tenant Scope
+                  (SEC-02)</strong
+                >
+              </td>
+              <td>
+                Admin creating resident in another admin's apartment, or partial
+                DB records on duplicate email
+              </td>
+              <td>
+                <code>ResidentAdministrationService.CreateResidentAsync</code>
+                verifies <code>Building.AdminId == adminId</code>, persists
+                User+Role+Credential atomically, and rolls back/detaches on
+                <code>409 EMAIL_EXISTS</code>
+              </td>
+              <td>
+                <code>PostgresResidentCreationTests</code> &amp;
+                <code>ResidentAdministrationHttpTests</code>
+              </td>
+              <td>
+                Only creates role <code>Resident</code>; multi-role or admin
+                provisioning is operator-only
+              </td>
+            </tr>
+
+            <tr>
+              <td>
+                <strong
+                  >Client Credential Hygiene &amp; Session Expiry
+                  Eviction</strong
+                >
+              </td>
+              <td>
+                Temporary passwords lingering in React state, or stale resident
+                PII staying visible after admin session expires
+              </td>
+              <td>
+                <code>clearPasswords()</code> on every exit path in
+                <code>ResidentFormDialog.tsx</code>; <code>401</code> triggers
+                <code>onUnauthorized</code> in <code>App.tsx</code>
+              </td>
+              <td>
+                <code>ResidentFormDialog.test.tsx</code>,
+                <code>Residents.test.tsx</code>, and <code>App.test.tsx</code>
+              </td>
+              <td>
+                Requires HTTPS/CSP to protect in-flight and DOM state during
+                active session
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2>6. Likely Professor Questions &amp; Crisp Answers</h2>
+
+        <div class="qa-item">
+          <p class="qa-q">
+            Q: Why does SessionAuthorizationService check user.IsActive again
+            even if the session token exists?
+          </p>
+          <p class="qa-a">
+            <strong>A:</strong> Defense in depth. Even though deactivation
+            atomically deletes sessions, re-checking
+            <code>user.IsActive</code> on every authorized call guarantees an
+            inactive account can never access any endpoint even under a race
+            condition or manual DB update.
+          </p>
+        </div>
+
+        <div class="qa-item">
+          <p class="qa-q">
+            Q: Why are password fields completely absent in Edit mode of
+            ResidentFormDialog?
+          </p>
+          <p class="qa-a">
+            <strong>A:</strong> To enforce least-privilege payloads and match
+            the backend's strict allowlisted
+            <code>PUT /api/residents/{id}</code> contract (which rejects any
+            <code>password</code> or <code>role</code> key with
+            <code>400 INVALID_REQUEST</code>). Password changes are handled
+            separately through authenticated password rotation.
+          </p>
+        </div>
+
+        <div class="qa-item">
+          <p class="qa-q">
+            Q: How do you prevent an expired admin session from leaving resident
+            personal data visible on screen?
+          </p>
+          <p class="qa-a">
+            <strong>A:</strong> Whenever <code>fetchResidents</code>,
+            <code>fetchApartments</code>, or any create/edit/deactivate call
+            returns <code>401</code>, <code>Residents.tsx</code> invokes
+            <code>onUnauthorized()</code>, which resets
+            <code>App.tsx</code> identity to <code>null</code> and navigates to
+            <code>/</code>, immediately unmounting the residents table.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>7. Full Commit History (15 Non-Merge Commits)</h2>
+        <details>
+          <summary>
+            Expand full chronological commit list with GitHub links
+          </summary>
+          <table style="margin-top: 12px">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Commit</th>
+                <th>Message</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>2026-12-02</td>
+                <td>
+                  <a
+                    href="https://github.com/yoda-dinmd/Locatarius/commit/0039cd5"
+                    target="_blank"
+                    rel="noopener"
+                    ><code>0039cd5</code></a
+                  >
+                </td>
+                <td>fix(residents): expire stale admin sessions #82</td>
+              </tr>
+
+              <tr>
+                <td>2026-12-02</td>
+                <td>
+                  <a
+                    href="https://github.com/yoda-dinmd/Locatarius/commit/fbb01b7"
+                    target="_blank"
+                    rel="noopener"
+                    ><code>fbb01b7</code></a
+                  >
+                </td>
+                <td>feat(residents): connect directory actions to API #82</td>
+              </tr>
+
+              <tr>
+                <td>2026-12-02</td>
+                <td>
+                  <a
+                    href="https://github.com/yoda-dinmd/Locatarius/commit/8642838"
+                    target="_blank"
+                    rel="noopener"
+                    ><code>8642838</code></a
+                  >
+                </td>
+                <td>
+                  fix(residents): keep dialog focus and localize save errors #94
+                </td>
+              </tr>
+
+              <tr>
+                <td>2026-11-24</td>
+                <td>
+                  <a
+                    href="https://github.com/yoda-dinmd/Locatarius/commit/1d5df6b"
+                    target="_blank"
+                    rel="noopener"
+                    ><code>1d5df6b</code></a
+                  >
+                </td>
+                <td>
+                  feat(residents): add accessible resident action dialogs #94
+                </td>
+              </tr>
+
+              <tr>
+                <td>2026-09-30</td>
+                <td>
+                  <a
+                    href="https://github.com/yoda-dinmd/Locatarius/commit/c91b04f"
+                    target="_blank"
+                    rel="noopener"
+                    ><code>c91b04f</code></a
+                  >
+                </td>
+                <td>
+                  feat(residents): add admin sidebar link and load residents
+                  from API #94
+                </td>
+              </tr>
+
+              <tr>
+                <td>2026-09-29</td>
+                <td>
+                  <a
+                    href="https://github.com/yoda-dinmd/Locatarius/commit/f6c7cdf"
+                    target="_blank"
+                    rel="noopener"
+                    ><code>f6c7cdf</code></a
+                  >
+                </td>
+                <td>fix(residents): reject invalid unicode payloads #94</td>
+              </tr>
+
+              <tr>
+                <td>2026-09-29</td>
+                <td>
+                  <a
+                    href="https://github.com/yoda-dinmd/Locatarius/commit/83b1525"
+                    target="_blank"
+                    rel="noopener"
+                    ><code>83b1525</code></a
+                  >
+                </td>
+                <td>feat(residents): create resident accounts #94</td>
+              </tr>
+
+              <tr>
+                <td>2026-09-24</td>
+                <td>
+                  <a
+                    href="https://github.com/yoda-dinmd/Locatarius/commit/c1f303c"
+                    target="_blank"
+                    rel="noopener"
+                    ><code>c1f303c</code></a
+                  >
+                </td>
+                <td>feat(residents): add scoped resident directory API #94</td>
+              </tr>
+
+              <tr>
+                <td>2026-09-24</td>
+                <td>
+                  <a
+                    href="https://github.com/yoda-dinmd/Locatarius/commit/08b35aa"
+                    target="_blank"
+                    rel="noopener"
+                    ><code>08b35aa</code></a
+                  >
+                </td>
+                <td>fix(auth): correct password length message #94</td>
+              </tr>
+
+              <tr>
+                <td>2026-09-24</td>
+                <td>
+                  <a
+                    href="https://github.com/yoda-dinmd/Locatarius/commit/32287e7"
+                    target="_blank"
+                    rel="noopener"
+                    ><code>32287e7</code></a
+                  >
+                </td>
+                <td>feat(auth): require first-login password change #94</td>
+              </tr>
+
+              <tr>
+                <td>2026-09-23</td>
+                <td>
+                  <a
+                    href="https://github.com/yoda-dinmd/Locatarius/commit/2ac89c2"
+                    target="_blank"
+                    rel="noopener"
+                    ><code>2ac89c2</code></a
+                  >
+                </td>
+                <td>feat(auth): expose authenticated identity #94</td>
+              </tr>
+
+              <tr>
+                <td>2026-09-23</td>
+                <td>
+                  <a
+                    href="https://github.com/yoda-dinmd/Locatarius/commit/eb84cd0"
+                    target="_blank"
+                    rel="noopener"
+                    ><code>eb84cd0</code></a
+                  >
+                </td>
+                <td>feat(auth): enforce active user accounts #94</td>
+              </tr>
+
+              <tr>
+                <td>2026-09-23</td>
+                <td>
+                  <a
+                    href="https://github.com/yoda-dinmd/Locatarius/commit/3dc0354"
+                    target="_blank"
+                    rel="noopener"
+                    ><code>3dc0354</code></a
+                  >
+                </td>
+                <td>
+                  docs(residents): plan resident administration implementation
+                  #94
+                </td>
+              </tr>
+
+              <tr>
+                <td>2026-09-23</td>
+                <td>
+                  <a
+                    href="https://github.com/yoda-dinmd/Locatarius/commit/8ac1d47"
+                    target="_blank"
+                    rel="noopener"
+                    ><code>8ac1d47</code></a
+                  >
+                </td>
+                <td>
+                  docs(residents): define resident administration CRUD #94
+                </td>
+              </tr>
+
+              <tr>
+                <td>2026-09-29</td>
+                <td>
+                  <a
+                    href="https://github.com/yoda-dinmd/Locatarius/commit/1b8b1bb"
+                    target="_blank"
+                    rel="noopener"
+                    ><code>1b8b1bb</code></a
+                  >
+                </td>
+                <td>
+                  feat(residents): add administrator directory prototype #94
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </details>
+      </section>
+
+      <p class="footer">
+        Standalone brief generated from Locatarius git history (2026-12-07). All
+        code links open directly on GitHub.
+      </p>
+    </main>
+  </body>
+</html>

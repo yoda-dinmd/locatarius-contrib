@@ -298,7 +298,7 @@ summary {
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand"><span class="brand-dot"></span>Locatarius — Presentation Briefs</div>
-    <nav class="nav"><a href="index.html">Master Architecture &amp; UML</a><a href="victor-gafenco.html">Victor Gafenco</a><a href="gabriel-balan.html">Gabriel Balan</a><a href="gabriela-pricop.html" class="active">Gabriela Pricop</a><a href="daniel-moisei.html">Daniel Moisei</a><a href="loredana-toderita.html">Loredana Toderita</a></nav>
+    <nav class="nav"><a href="index.html">Master Architecture &amp; UML</a><a href="victor-gafenco.html">Victor Gafenco</a><a href="gabriel-balan.html">Gabriel Balan</a><a href="gabriela-pricop.html" class="active">Gabriela Pricop</a><a href="daniel-moisei.html">Daniel Moisei</a><a href="loredana-tacu.html">Loredana Tacu</a></nav>
   </div>
 </header>
 
@@ -331,21 +331,21 @@ summary {
 </div>
 
 <div class="card">
-  <h3>2. Auth Bootstrap, Login &amp;amp; First-Login Password Change (#76)</h3>
+  <h3>2. Auth Bootstrap, Login &amp; First-Login Password Change (#76)</h3>
   <p>Replaced client-only mock login with real cookie-based authentication and accessible error handling.</p>
   <ul><li><code>App.tsx</code> uses a 3-state <code>IdentityState</code> (<code>loading | ready | error</code>) so protected pages never flash before <code>GET /api/auth/me</code> resolves.</li><li><code>LoginPage.tsx</code> handles field validation, generic <code>401 INVALID_CREDENTIALS</code> (immediately clearing the password input), <code>429 RATE_LIMITED</code>, and moves keyboard focus to the first error.</li><li><code>ChangePassword.tsx</code> displays per-field backend errors and clears the cached CSRF token after session rotation.</li></ul>
   <p style="margin-top:10px;font-size:0.84rem;color:#475569;"><strong>Repo files:</strong> <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/frontend/src/auth/auth.ts" target="_blank" rel="noopener"><code>frontend/src/auth/auth.ts</code></a> · <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/frontend/src/App.tsx" target="_blank" rel="noopener"><code>frontend/src/App.tsx</code></a> · <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/frontend/src/pages/LoginPage.tsx" target="_blank" rel="noopener"><code>frontend/src/pages/LoginPage.tsx</code></a> · <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/frontend/src/pages/ChangePassword.tsx" target="_blank" rel="noopener"><code>frontend/src/pages/ChangePassword.tsx</code></a></p>
 </div>
 
 <div class="card">
-  <h3>3. Vitest &amp;amp; Playwright Frontend Test Infrastructure (#76)</h3>
+  <h3>3. Vitest &amp; Playwright Frontend Test Infrastructure (#76)</h3>
   <p>Established the automated frontend testing foundation later reused by Daniel (#118) and Loredana (#81/#82).</p>
   <ul><li>Configured Vitest, jsdom, Testing Library, and <code>frontend/src/test/setup.ts</code>.</li><li>Added <code>auth.test.ts</code> (CSRF deduplication, 403 retry, <code>ApiError</code> parsing, empty browser storage assertions) and <code>App.test.tsx</code> (identity bootstrap, forced password change, admin vs resident route guards).</li><li>Updated Playwright <code>tests/navigation.spec.ts</code> to mock <code>GET /api/auth/me</code> and verify desktop + mobile navigation without horizontal overflow.</li></ul>
   <p style="margin-top:10px;font-size:0.84rem;color:#475569;"><strong>Repo files:</strong> <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/frontend/package.json" target="_blank" rel="noopener"><code>frontend/package.json</code></a> · <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/frontend/src/App.test.tsx" target="_blank" rel="noopener"><code>frontend/src/App.test.tsx</code></a> · <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/frontend/src/auth/auth.test.ts" target="_blank" rel="noopener"><code>frontend/src/auth/auth.test.ts</code></a> · <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/frontend/tests/navigation.spec.ts" target="_blank" rel="noopener"><code>frontend/tests/navigation.spec.ts</code></a></p>
 </div>
 
 <div class="card">
-  <h3>4. Issue Workflow Screens &amp;amp; Responsive Layout Polish</h3>
+  <h3>4. Issue Workflow Screens &amp; Responsive Layout Polish</h3>
   <p>Created the resident/admin issue pages and resolved mobile overflow &amp; desktop clipping issues.</p>
   <ul><li>Built the initial React pages and CSS stylesheets for reporting, viewing, listing, and closing issues (<code>IssueLayout</code>, <code>IssuesPage</code>, <code>IssueDetailsPage</code>, <code>ReportIssuePage</code>, <code>CloseIssuePage</code>).</li><li>Fixed mobile overflow and desktop clipping across issue pages and refined transparency UI controls.</li></ul>
   <p style="margin-top:10px;font-size:0.84rem;color:#475569;"><strong>Repo files:</strong> <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/frontend/src/pages/IssueLayout.tsx" target="_blank" rel="noopener"><code>frontend/src/pages/IssueLayout.tsx</code></a> · <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/frontend/src/styles/IssuesPage.css" target="_blank" rel="noopener"><code>frontend/src/styles/IssuesPage.css</code></a> · <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/frontend/src/styles/IssueFormPage.css" target="_blank" rel="noopener"><code>frontend/src/styles/IssueFormPage.css</code></a> · <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/frontend/src/styles/LoginPage.css" target="_blank" rel="noopener"><code>frontend/src/styles/LoginPage.css</code></a></p>
@@ -358,7 +358,7 @@ summary {
     
 <div class="code-block">
   <div class="code-header">
-    <span><strong>Shared CSRF Client with In-Memory Token Cache &amp;amp; Single 403 Retry</strong></span>
+    <span><strong>Shared CSRF Client with In-Memory Token Cache &amp; Single 403 Retry</strong></span>
     <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/frontend/src/api/client.ts#L136-L220" target="_blank" rel="noopener">frontend/src/api/client.ts#L136-L220 ↗</a>
   </div>
   <div class="code-note">Point out: CSRF token lives ONLY in module memory (never localStorage), concurrent unsafe calls share one /api/auth/csrf fetch, and stale tokens auto-refresh once on 403 CSRF_INVALID.</div>
@@ -531,7 +531,7 @@ summary {
 
 <div class="code-block">
   <div class="code-header">
-    <span><strong>Accessible Login Error Handling &amp;amp; Immediate Password Clearing</strong></span>
+    <span><strong>Accessible Login Error Handling &amp; Immediate Password Clearing</strong></span>
     <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/frontend/src/pages/LoginPage.tsx#L42-L75" target="_blank" rel="noopener">frontend/src/pages/LoginPage.tsx#L42-L75 ↗</a>
   </div>
   <div class="code-note">Point out: clears rejected password immediately on 401, surfaces 429 rate-limit messages, and moves focus to the first invalid field.</div>
@@ -618,7 +618,7 @@ summary {
 </tr>
 
 <tr>
-  <td><strong>CSRF Protection &amp;amp; Rotation (SEC-03)</strong></td>
+  <td><strong>CSRF Protection &amp; Rotation (SEC-03)</strong></td>
   <td>Cross-site forged state-changing POST/PUT/PATCH/DELETE requests</td>
   <td><code>apiRequest</code> fetches <code>/api/auth/csrf</code>, attaches <code>X-CSRF-TOKEN</code>, and clears cached token on login/password-change/signOut</td>
   <td><code>auth.test.ts</code> verifies header attachment, concurrent token deduplication, and single retry on <code>403 CSRF_INVALID</code></td>
