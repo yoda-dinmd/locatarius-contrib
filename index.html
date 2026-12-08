@@ -405,7 +405,8 @@
         </p>
         <div class="meta-row">
           <span class="pill">5 Team Members</span>
-          <span class="pill">110 Non-Merge Commits</span>
+          <span class="pill">115 Non-Merge Commits</span>
+          <span class="pill">All Sprint WPs Closed · 276 Backend + 81 Frontend Tests</span>
           <span class="pill"
             >React 19 + ASP.NET Core 10 + PostgreSQL 18 + nginx TLS</span
           >
@@ -429,24 +430,26 @@
           <div class="card">
             <h3>
               <a href="victor-gafenco.html">Victor Gafenco →</a>
-              <span class="badge">35 commits</span>
+              <span class="badge">38 commits</span>
             </h3>
             <p>
               <strong>Owns:</strong> Local HTTPS nginx reverse proxy &amp;
               Docker isolation (#78), PostgreSQL 3-role privilege separation,
               CSP headers, redacted <code>SecurityAuditLogger</code>, full E2E
-              Docker HTTPS smoke suite (#86), NuGet CVE patching (#120), CI/CD
-              &amp; threat model.
+              Docker HTTPS smoke suite (#86), backup restore &amp; session
+              invalidation drill + verified traceability (#119), NuGet CVE
+              patching (#120), CI/CD &amp; threat model.
             </p>
             <p style="margin-bottom: 0; color: #475569; font-size: 0.86rem">
               <strong>Wednesday slot:</strong> Architecture/Trust boundaries, DB
-              least privilege, CSP, audit redaction &amp; live CI/smoke proof.
+              least privilege, CSP, audit redaction, backup/restore drill (#119)
+              &amp; live CI/smoke proof.
             </p>
           </div>
           <div class="card">
             <h3>
               <a href="gabriel-balan.html">Gabriel Balan →</a>
-              <span class="badge">28 commits</span>
+              <span class="badge">30 commits</span>
             </h3>
             <p>
               <strong>Owns:</strong> <code>PBKDF2-HMAC-SHA512</code> (220k
@@ -2970,7 +2973,37 @@
               <td>
                 <code>SecurityAuditLoggerTests</code> (517 lines), Docker log
                 redaction check in <code>smoke-local.py</code>, CI
-                <code>--warnaserror</code>
+                <code>--warnaserror</code> (276/276 backend + 81/81 Vitest)
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Backup &amp; Incident Recovery</strong></td>
+              <td>
+                Database loss/corruption or stolen session cookies surviving
+                restore
+              </td>
+              <td>
+                Timed logical <code>pg_dump</code> → disposable PostgreSQL 18.6
+                restore (<code>provision.sql</code> + <code>psql</code> +
+                <code>grants.sql</code>) + <code>DELETE FROM sessions;</code>
+                incident containment (#119)
+              </td>
+              <td>
+                <a
+                  href="https://github.com/yoda-dinmd/Locatarius/blob/main/docs/validation.md#backup-restore-session-invalidation-drill-119-8-december-2026"
+                  target="_blank"
+                  rel="noopener"
+                  ><code>docs/validation.md</code></a
+                >
+                &amp;
+                <a
+                  href="https://github.com/yoda-dinmd/Locatarius/blob/main/docs/traceability.md"
+                  target="_blank"
+                  rel="noopener"
+                  ><code>docs/traceability.md</code></a
+                >: <code>0.825 s</code> total, 9 users / 2 buildings / 7
+                apartments / 4 issues preserved, 4/4 pre-backup cookies →
+                <code>401</code>
               </td>
             </tr>
           </tbody>
@@ -2984,8 +3017,10 @@
           MFA (TOTP) and OAuth 2.0/OIDC are not implemented yet;
           <code>TransparencyPage.tsx</code> uses static demo data (and 2 inline
           styles requiring <code>style-src 'unsafe-inline'</code>); local HTTPS
-          uses a self-signed dev CA rather than public CA + HSTS + cloud KMS
-          disk encryption; and Vitest is run locally rather than yet in CI's
+          uses a self-signed dev CA rather than public CA + HSTS; encrypted
+          offsite backup storage (<code>age</code>/KMS), host disk encryption,
+          and automated nightly backup schedules remain production deployment
+          requirements; and Vitest is run locally rather than yet in CI's
           frontend job.
         </div>
       </section>
@@ -3063,10 +3098,13 @@
               <td><strong>12:30 – 14:00</strong></td>
               <td><strong>All</strong></td>
               <td>
-                Recap <strong>Sequence UML</strong>, pending backup/restore &amp;
-                incident drill (#119, in progress), honest residual risks (MFA,
-                OAuth, Transparency backend, KMS), and open for professor
-                Q&amp;A.
+                Recap <strong>Sequence UML</strong>, completed backup/restore
+                &amp; session-invalidation drill (#119 — <code>0.825 s</code> on
+                PostgreSQL 18.6, 4/4 stale cookies → <code>401</code>) &amp;
+                verified traceability (276 backend + 81 Vitest passing, all
+                OpenProject WPs closed), honest residual risks (MFA, OAuth,
+                Transparency backend, offsite encrypted backups/KMS), and open
+                for professor Q&amp;A.
               </td>
             </tr>
           </tbody>
@@ -3075,7 +3113,7 @@
 
       <p class="footer">
         Master presentation guide generated from Locatarius git history
-        (2026-12-07). Hosted on GitHub Pages for the team.
+        (2026-12-08). Hosted on GitHub Pages for the team.
       </p>
     </main>
   </body>

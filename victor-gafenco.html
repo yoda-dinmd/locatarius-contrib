@@ -306,10 +306,10 @@ summary {
   <section class="hero">
     <p class="hero-eyebrow">Team Member Presentation Brief · Locatarius</p>
     <h1>Victor Gafenco</h1>
-    <p>DevOps Security Architecture, Reverse Proxy &amp; TLS Hardening, PostgreSQL Least Privilege, Redacted Security Audit Logging, CSP Headers, CVE Patching &amp; E2E Smoke Verification.</p>
+    <p>DevOps Security Architecture, Reverse Proxy &amp; TLS Hardening, PostgreSQL Least Privilege, Redacted Security Audit Logging, CSP Headers, CVE Patching, E2E Smoke Verification &amp; Backup/Restore Incident Drill.</p>
     <div class="meta-row">
-      <span class="pill">35 commits</span>
-      <span class="pill">WPs: #78, #86, #120, #66, #119 (in progress)</span><span class="pill">Presentation Focus: Infra, DB Least Privilege, CSP &amp; Audit/E2E</span>
+      <span class="pill">38 commits</span>
+      <span class="pill">WPs: #78, #86, #119, #120, #66</span><span class="pill">Presentation Focus: Infra, DB Least Privilege, CSP, Audit &amp; Backup Drill</span>
     </div>
   </section>
 
@@ -317,7 +317,7 @@ summary {
 
   <section class="section">
     <h2>1. Your 30-Second Pitch (What You Built)</h2>
-    <ul class="summary-list"><li><strong>Zero-exposed-backend Docker &amp; HTTPS topology (#78):</strong> Built the multi-container stack where <code>nginx</code> is the sole TLS 1.2/1.3 entry point (redirecting HTTP→HTTPS, terminating TLS, and overwriting spoofed forwarding headers), while <code>backend</code> and <code>frontend</code> have zero host-published ports.</li><li><strong>PostgreSQL 3-role privilege separation (#78):</strong> Wrote repeatable SQL provisioning separating <code>locatarius_admin</code> (bootstrap), non-superuser <code>locatarius_migrator</code> (DDL/migrations), and runtime DML-only <code>locatarius_app</code> (no <code>CREATE</code>, no DDL, and zero access to <code>__EFMigrationsHistory</code>).</li><li><strong>Production CSP, Redacted Security Audit Logger &amp; Full E2E Smoke Suite (#86):</strong> Added strict CSP/<code>nosniff</code>/<code>no-referrer</code> headers in nginx, created <code>SecurityAuditLogger</code> (Null Object pattern + 8 structured UUID-only events with zero secret leakage), and built the real HTTPS Docker E2E smoke script verifying onboarding, RBAC 403s, instant 401 session revocation, rate limits, and DB grants.</li><li><strong>Supply-chain patching &amp; CI/Docs (#120, #66):</strong> Patched vulnerable <code>System.Security.Cryptography.Pkcs</code> / <code>Xml</code> NuGet packages to <code>10.0.13</code>, built GitHub Actions validation (<code>validate.yml</code>) &amp; MkDocs docs portal, and authored the threat model, operations runbook, and OpenProject sprint snapshots.</li></ul>
+    <ul class="summary-list"><li><strong>Zero-exposed-backend Docker &amp; HTTPS topology (#78):</strong> Built the multi-container stack where <code>nginx</code> is the sole TLS 1.2/1.3 entry point (redirecting HTTP→HTTPS, terminating TLS, and overwriting spoofed forwarding headers), while <code>backend</code> and <code>frontend</code> have zero host-published ports.</li><li><strong>PostgreSQL 3-role privilege separation (#78):</strong> Wrote repeatable SQL provisioning separating <code>locatarius_admin</code> (bootstrap), non-superuser <code>locatarius_migrator</code> (DDL/migrations), and runtime DML-only <code>locatarius_app</code> (no <code>CREATE</code>, no DDL, and zero access to <code>__EFMigrationsHistory</code>).</li><li><strong>Production CSP, Redacted Security Audit Logger &amp; Full E2E Smoke Suite (#86):</strong> Added strict CSP/<code>nosniff</code>/<code>no-referrer</code> headers in nginx, created <code>SecurityAuditLogger</code> (Null Object pattern + 8 structured UUID-only events with zero secret leakage), and built the real HTTPS Docker E2E smoke script verifying onboarding, RBAC 403s, instant 401 session revocation, rate limits, and DB grants.</li><li><strong>Backup Restore, Incident Containment Drill &amp; Verified Traceability (#119, #120, #66):</strong> Rehearsed timed logical <code>pg_dump</code> → disposable PostgreSQL 18.6 restore → <code>DELETE FROM sessions;</code> (<code>0.825 s</code> total, 4/4 pre-backup cookies → <code>401</code>, all business data &amp; DB grants preserved), recorded verified traceability (276/276 backend tests, 81/81 Vitest tests, <code>mkdocs build --strict</code>), patched NuGet CVEs to <code>10.0.13</code> (#120), maintained GitHub Actions CI (<code>validate.yml</code>), and closed all final sprint work packages in OpenProject (#66).</li></ul>
   </section>
 
   <section class="section">
@@ -345,10 +345,10 @@ summary {
 </div>
 
 <div class="card">
-  <h3>4. Automated HTTPS E2E Smoke Suite, CI/CD &amp; CVE Patching (#78, #86, #120)</h3>
-  <p>Verified real containers end-to-end on every Pull Request and patched NuGet security advisories.</p>
-  <ul><li>Built <code>scripts/smoke-local.py</code> to test real TLS verification, SPA routes, CSP/security headers, cookie flags, spoofed-header rejection, admin/resident full onboarding, RBAC 403s, instant 401 session revocation on deactivation, audit-log redaction, IP rate limiting, container recreation, and PostgreSQL role privileges.</li><li>Resolved NuGet NU1902/NU1903 vulnerabilities by upgrading <code>System.Security.Cryptography.Pkcs</code> and <code>Xml</code> to <code>10.0.13</code> (#120).</li><li>Maintained <code>.github/workflows/validate.yml</code>, MkDocs docs, threat model, and OpenProject sprint traceability.</li></ul>
-  <p style="margin-top:10px;font-size:0.84rem;color:#475569;"><strong>Repo files:</strong> <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/scripts/smoke-local.py" target="_blank" rel="noopener"><code>scripts/smoke-local.py</code></a> · <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/.github/workflows/validate.yml" target="_blank" rel="noopener"><code>.github/workflows/validate.yml</code></a> · <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/docs/operations-and-testing.md" target="_blank" rel="noopener"><code>docs/operations-and-testing.md</code></a> · <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/backend/src/Locatarius.Api/Locatarius.Api.csproj" target="_blank" rel="noopener"><code>backend/src/Locatarius.Api/Locatarius.Api.csproj</code></a></p>
+  <h3>4. E2E Smoke Suite, Backup/Restore Drill, CVE Patching &amp; Traceability (#78, #86, #119, #120, #66)</h3>
+  <p>Verified real containers end-to-end, rehearsed backup recovery &amp; session invalidation, patched NuGet CVEs, and finalized sprint traceability.</p>
+  <ul><li>Built <code>scripts/smoke-local.py</code> to test real TLS verification, SPA routes, CSP/security headers, cookie flags, spoofed-header rejection, admin/resident full onboarding, RBAC 403s, instant 401 session revocation on deactivation, audit-log redaction, IP rate limiting, container recreation, and PostgreSQL role privileges.</li><li>Executed and documented the #119 backup restore &amp; session invalidation drill on PostgreSQL 18.6 (<code>0.346 s</code> dump of <code>24,860</code> B, <code>0.373 s</code> disposable restore, <code>0.106 s</code> <code>DELETE FROM sessions;</code> — 4/4 pre-backup cookies → <code>401</code>; all 9 users / 2 buildings / 7 apartments / 4 issues &amp; DB least privilege verified) alongside full test verification (276 backend + 81 Vitest).</li><li>Resolved NuGet NU1902/NU1903 vulnerabilities by upgrading <code>System.Security.Cryptography.Pkcs</code> and <code>Xml</code> to <code>10.0.13</code> (#120), maintained <code>.github/workflows/validate.yml</code> and MkDocs docs, and closed all sprint work packages in OpenProject (#66).</li></ul>
+  <p style="margin-top:10px;font-size:0.84rem;color:#475569;"><strong>Repo files:</strong> <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/scripts/smoke-local.py" target="_blank" rel="noopener"><code>scripts/smoke-local.py</code></a> · <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/docs/validation.md" target="_blank" rel="noopener"><code>docs/validation.md</code></a> · <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/docs/traceability.md" target="_blank" rel="noopener"><code>docs/traceability.md</code></a> · <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/.github/workflows/validate.yml" target="_blank" rel="noopener"><code>.github/workflows/validate.yml</code></a> · <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/docs/openproject/README.md" target="_blank" rel="noopener"><code>docs/openproject/README.md</code></a></p>
 </div>
 </div>
   </section>
@@ -521,6 +521,14 @@ summary {
   <td>CI <code>dotnet build --warnaserror</code> passes with zero vulnerability warnings</td>
   <td>Ongoing scanning requires scheduled CI checks beyond PR triggers</td>
 </tr>
+
+<tr>
+  <td><strong>Backup, Recovery &amp; Incident Containment (SEC-04 / #119)</strong></td>
+  <td>Database loss/corruption, or stolen session cookies resurrected by a backup restore</td>
+  <td>Timed <code>pg_dump</code> → disposable PostgreSQL 18.6 restore (<code>provision.sql</code> + <code>psql -v ON_ERROR_STOP=1</code> + <code>grants.sql</code>) + <code>DELETE FROM sessions;</code> documented in <code>docs/validation.md</code> &amp; <code>docs/traceability.md</code></td>
+  <td>Rehearsed on commit <code>4c23864</code> (<code>0.825 s</code> total; 9 users / 2 buildings / 7 apartments / 4 issues preserved; all 4 pre-backup cookies → <code>401</code>; RBAC &amp; <code>locatarius_app</code> grants verified)</td>
+  <td>Local logical drill only; encrypted offsite storage (<code>age</code>/KMS), host disk encryption &amp; automated nightly schedules remain production ops work</td>
+</tr>
 </tbody>
     </table>
   </section>
@@ -543,10 +551,15 @@ summary {
   <p class="qa-a"><strong>A:</strong> Two chart bar elements in <code>TransparencyPage.tsx</code> compute dynamic inline <code>style</code> percentages/colors. Keeping <code>script-src 'self'</code> and <code>object-src 'none'</code> still blocks inline script execution (XSS), and removing those two inline styles is a trivial follow-up to reach strict <code>style-src 'self'</code>.</p>
 </div>
 
+<div class="qa-item">
+  <p class="qa-q">Q: How did you verify backups actually restore and don&#x27;t resurrect stolen sessions after an incident?</p>
+  <p class="qa-a"><strong>A:</strong> In drill #119 we created a live resident and issue over HTTPS, ran a timed <code>pg_dump</code> (<code>0.346 s</code>), restored into an empty disposable PostgreSQL 18.6 container with <code>provision.sql</code> and <code>grants.sql</code> (<code>0.373 s</code>), ran <code>DELETE FROM sessions;</code> (<code>0.106 s</code>), and pointed a fresh <code>backend</code> container at it. All 4 pre-backup admin and resident cookie replays returned <code>401 UNAUTHENTICATED</code> while fresh logins saw every restored business record and intact <code>locatarius_app</code> least-privilege grants.</p>
+</div>
+
   </section>
 
   <section class="section">
-    <h2>7. Full Commit History (35 Non-Merge Commits)</h2>
+    <h2>7. Full Commit History (38 Non-Merge Commits)</h2>
     <details>
       <summary>Expand full chronological commit list with GitHub links</summary>
       <table style="margin-top:12px;">
@@ -554,6 +567,24 @@ summary {
           <tr><th>Date</th><th>Commit</th><th>Message</th></tr>
         </thead>
         <tbody>
+<tr>
+  <td>2026-12-08</td>
+  <td><a href="https://github.com/yoda-dinmd/Locatarius/commit/f19512e" target="_blank" rel="noopener"><code>f19512e</code></a></td>
+  <td>chore(openproject): note all work packages closed as of 2026-12-08 #66</td>
+</tr>
+
+<tr>
+  <td>2026-12-08</td>
+  <td><a href="https://github.com/yoda-dinmd/Locatarius/commit/aeb25c1" target="_blank" rel="noopener"><code>aeb25c1</code></a></td>
+  <td>sec(docs): record backup restore drill and verified traceability #119</td>
+</tr>
+
+<tr>
+  <td>2026-12-07</td>
+  <td><a href="https://github.com/yoda-dinmd/Locatarius/commit/e5161fd" target="_blank" rel="noopener"><code>e5161fd</code></a></td>
+  <td>chore(openproject): add 2026-12-07 work packages snapshot #66</td>
+</tr>
+
 <tr>
   <td>2026-12-02</td>
   <td><a href="https://github.com/yoda-dinmd/Locatarius/commit/5f6117f" target="_blank" rel="noopener"><code>5f6117f</code></a></td>
@@ -768,7 +799,7 @@ summary {
     </details>
   </section>
 
-  <p class="footer">Standalone brief generated from Locatarius git history (2026-12-07). All code links open directly on GitHub.</p>
+  <p class="footer">Standalone brief generated from Locatarius git history (2026-12-08). All code links open directly on GitHub.</p>
 </main>
 </body>
 </html>

@@ -308,7 +308,7 @@ summary {
     <h1>Gabriel Balan</h1>
     <p>Password Cryptography (PBKDF2-HMAC-SHA512), Core Cookie Session &amp; Lockout Engine, Resident Update/Deactivation Endpoints, Transparency UI &amp; Database Schema Documentation.</p>
     <div class="meta-row">
-      <span class="pill">28 commits</span>
+      <span class="pill">30 commits</span>
       <span class="pill">WPs: #74, #75, #116, #89</span><span class="pill">Presentation Focus: Password Crypto, Auth/Lockout Concurrency &amp; Resident Update/Deactivate</span>
     </div>
   </section>
@@ -317,7 +317,7 @@ summary {
 
   <section class="section">
     <h2>1. Your 30-Second Pitch (What You Built)</h2>
-    <ul class="summary-list"><li><strong>OWASP Password Hashing &amp; Transparent Upgrade (#74, #116):</strong> Built <code>PasswordHasher</code> and upgraded it from PBKDF2-SHA256 (10k) to self-describing <code>PBKDF2-HMAC-SHA512</code> with <strong>220,000 iterations</strong>, 16-byte random salt, constant-time comparison (<code>FixedTimeEquals</code>), malformed-base64 safety, backward-compatible legacy verification, and automatic login-time rehash.</li><li><strong>Core Cookie Auth, Lockout &amp; Rate Limiting (#75):</strong> Built the session schema/migration (<code>AddSessionsAndLoginLockout</code>), <code>SessionTokenGenerator</code> (SHA-256 token hashing), <code>SessionCookieOptions</code> (<code>__Host-locatarius</code>), <code>AuthController</code> (<code>/login</code>, <code>/logout</code>, <code>/csrf</code>), <code>AuthenticationService</code> with PostgreSQL <code>FOR UPDATE</code> serialized lockout and dummy-hash timing equalization, <code>ApiErrors</code> factory, and PostgreSQL concurrency tests.</li><li><strong>Resident Update &amp; Logical Deactivation Endpoints (#116):</strong> Implemented <code>PUT /api/residents/{id}</code> and <code>DELETE /api/residents/{id}</code> with strict allowlisted validation, building tenant isolation, atomic session deletion on deactivation (respecting lock order <code>users → user_credentials → sessions</code>), and comprehensive HTTP/service tests.</li><li><strong>Transparency Page &amp; DB Schema Docs (#89):</strong> Created the Transparency analytics UI (<code>TransparencyPage.tsx</code>, <code>features/transparency/*</code>), standardized sidebar navigation, and generated <code>docs/schema.sql</code> / <code>docs/data-model.md</code>.</li></ul>
+    <ul class="summary-list"><li><strong>OWASP Password Hashing &amp; Transparent Upgrade (#74, #116):</strong> Built <code>PasswordHasher</code> and upgraded it from PBKDF2-SHA256 (10k) to self-describing <code>PBKDF2-HMAC-SHA512</code> with <strong>220,000 iterations</strong>, 16-byte random salt, constant-time comparison (<code>FixedTimeEquals</code>), malformed-base64 safety, backward-compatible legacy verification, and automatic login-time rehash.</li><li><strong>Core Cookie Auth, Lockout &amp; Rate Limiting (#75):</strong> Built the session schema/migration (<code>AddSessionsAndLoginLockout</code>), <code>SessionTokenGenerator</code> (SHA-256 token hashing), <code>SessionCookieOptions</code> (<code>__Host-locatarius</code>), <code>AuthController</code> (<code>/login</code>, <code>/logout</code>, <code>/csrf</code>), <code>AuthenticationService</code> with PostgreSQL <code>FOR UPDATE</code> serialized lockout and dummy-hash timing equalization, <code>ApiErrors</code> factory, and PostgreSQL concurrency tests.</li><li><strong>Resident Update &amp; Logical Deactivation Endpoints (#116):</strong> Implemented <code>PUT /api/residents/{id}</code> and <code>DELETE /api/residents/{id}</code> with strict allowlisted validation, building tenant isolation, atomic session deletion on deactivation (respecting lock order <code>users → user_credentials → sessions</code>), and comprehensive HTTP/service tests.</li><li><strong>Transparency Page &amp; DB Schema Docs (#89):</strong> Created the Transparency analytics UI (<code>TransparencyPage.tsx</code>, <code>features/transparency/*</code>), standardized sidebar navigation, and aligned <code>docs/schema.sql</code> and <code>docs/data-model.md</code> across all 3 EF Core migrations (including <code>users.is_active</code> and tenant isolation).</li></ul>
   </section>
 
   <section class="section">
@@ -347,7 +347,7 @@ summary {
 <div class="card">
   <h3>4. Transparency UI &amp; Database Schema Documentation (#89)</h3>
   <p>Built the association expense transparency view and maintained the SQL schema reference.</p>
-  <ul><li>Built <code>TransparencyPage.tsx</code> and modular chart/breakdown components in <code>frontend/src/features/transparency/</code>, plus unified navbar consistency across pages.</li><li>Generated <code>docs/schema.sql</code> from EF Core migrations and updated <code>docs/data-model.md</code> (remaining task #89: sync Migration 3 <code>is_active</code> into both files).</li></ul>
+  <ul><li>Built <code>TransparencyPage.tsx</code> and modular chart/breakdown components in <code>frontend/src/features/transparency/</code>, plus unified navbar consistency across pages.</li><li>Regenerated <code>docs/schema.sql</code> through all three EF Core migrations (including <code>20260923120000_AddUserActiveState</code>) and updated <code>docs/data-model.md</code> for <code>users.is_active</code> and the <code>User.ApartmentId → Apartment.BuildingId → Building.AdminId</code> tenant isolation chain (#89 completed, PR #39).</li></ul>
   <p style="margin-top:10px;font-size:0.84rem;color:#475569;"><strong>Repo files:</strong> <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/frontend/src/pages/TransparencyPage.tsx" target="_blank" rel="noopener"><code>frontend/src/pages/TransparencyPage.tsx</code></a> · <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/frontend/src/features/transparency/components.tsx" target="_blank" rel="noopener"><code>frontend/src/features/transparency/components.tsx</code></a> · <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/docs/data-model.md" target="_blank" rel="noopener"><code>docs/data-model.md</code></a> · <a href="https://github.com/yoda-dinmd/Locatarius/blob/main/docs/schema.sql" target="_blank" rel="noopener"><code>docs/schema.sql</code></a></p>
 </div>
 </div>
@@ -599,7 +599,7 @@ summary {
   </section>
 
   <section class="section">
-    <h2>7. Full Commit History (28 Non-Merge Commits)</h2>
+    <h2>7. Full Commit History (30 Non-Merge Commits)</h2>
     <details>
       <summary>Expand full chronological commit list with GitHub links</summary>
       <table style="margin-top:12px;">
@@ -607,6 +607,18 @@ summary {
           <tr><th>Date</th><th>Commit</th><th>Message</th></tr>
         </thead>
         <tbody>
+<tr>
+  <td>2026-12-07</td>
+  <td><a href="https://github.com/yoda-dinmd/Locatarius/commit/02add58" target="_blank" rel="noopener"><code>02add58</code></a></td>
+  <td>chore(docs): update data-model.md for users.is_active and tenant isolation #89</td>
+</tr>
+
+<tr>
+  <td>2026-12-07</td>
+  <td><a href="https://github.com/yoda-dinmd/Locatarius/commit/ae20fd4" target="_blank" rel="noopener"><code>ae20fd4</code></a></td>
+  <td>chore(db): regenerate schema.sql through AddUserActiveState migration #89</td>
+</tr>
+
 <tr>
   <td>2026-11-25</td>
   <td><a href="https://github.com/yoda-dinmd/Locatarius/commit/9f8358f" target="_blank" rel="noopener"><code>9f8358f</code></a></td>
@@ -779,7 +791,7 @@ summary {
     </details>
   </section>
 
-  <p class="footer">Standalone brief generated from Locatarius git history (2026-12-07). All code links open directly on GitHub.</p>
+  <p class="footer">Standalone brief generated from Locatarius git history (2026-12-08). All code links open directly on GitHub.</p>
 </main>
 </body>
 </html>
